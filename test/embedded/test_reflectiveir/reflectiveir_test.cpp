@@ -171,6 +171,36 @@ TEST_F(TestReflectiveIR, EdgeFlagsClearWithoutChange)
     }
 }
 
+// Edge flags must not depend on the periodic buffer: consuming data (discard) while an object stays
+// detected must not report a new detection on every update.
+TEST_F(TestReflectiveIR, EdgeFlagsSurviveDiscard)
+{
+    SCOPED_TRACE(ustr);
+
+    // Requires an object held in front of the sensor; wait up to 10 s for it
+    constexpr uint32_t WAIT_MS{10000};
+    const auto start_at = m5::utility::millis();
+    M5_LOGI("Hold an object in front of the sensor");
+    while (!unit->isDetected() && m5::utility::millis() - start_at < WAIT_MS) {
+        unit->update(true);
+        m5::utility::delay(50);
+    }
+    if (!unit->isDetected()) {
+        GTEST_SKIP() << "No object detected within 10 s";
+    }
+
+    uint32_t extra_detections{};
+    for (int i = 0; i < 5; ++i) {
+        unit->discard();
+        unit->update(true);
+        if (unit->isDetected() && unit->wasDetected()) {
+            ++extra_detections;
+        }
+        m5::utility::delay(50);
+    }
+    EXPECT_EQ(extra_detections, 0U);
+}
+
 TEST_F(TestReflectiveIR, NoUpdateWhenStopped)
 {
     SCOPED_TRACE(ustr);

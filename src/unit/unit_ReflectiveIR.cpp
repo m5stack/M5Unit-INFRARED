@@ -49,8 +49,9 @@ bool UnitReflectiveIR::begin()
         return false;
     }
 
-    _was_detected = false;
-    _was_released = false;
+    _prev_detected = false;
+    _was_detected  = false;
+    _was_released  = false;
 
     return _cfg.start_periodic ? start_periodic_measurement(_cfg.interval_ms) : true;
 }
@@ -65,12 +66,14 @@ void UnitReflectiveIR::update(const bool force)
         if (force || !_latest || (at - _latest) >= _interval) {
             reflective_ir::Data d{};
             if (read_measurement(d)) {
-                const bool prev{isDetected()};
                 _updated = true;
                 _latest  = at;
                 _data->push_back(d);
-                _was_detected = !prev && d.detected;
-                _was_released = prev && !d.detected;
+                // Compare with the state kept outside the buffer, so consuming data (discard/flush) does not
+                // affect the edge flags
+                _was_detected  = !_prev_detected && d.detected;
+                _was_released  = _prev_detected && !d.detected;
+                _prev_detected = d.detected;
             }
         }
     }

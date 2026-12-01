@@ -167,6 +167,7 @@ protected:
 protected:
     std::unique_ptr<m5::container::CircularBuffer<reflective_ir::Data>> _data{};
     config_t _cfg{};
+    bool _prev_detected{};
     bool _was_detected{};
     bool _was_released{};
 };

@@ -99,6 +99,8 @@ jobs:
           - NanoH2
           # pioarduino x ESP32-P4
           - Tab5
+          # pioarduino x ESP32-C5
+          - ToughC5
 
         framework:
           - Arduino

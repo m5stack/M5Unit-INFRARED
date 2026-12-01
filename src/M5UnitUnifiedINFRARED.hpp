@@ -16,6 +16,7 @@
 #include "unit/unit_STHS34PF80.hpp"
 #include "unit/unit_AS312.hpp"
 #include "unit/unit_ITR9606.hpp"
+#include "unit/unit_ReflectiveIR.hpp"
 #include "unit/unit_IR.hpp"
 
 /*!

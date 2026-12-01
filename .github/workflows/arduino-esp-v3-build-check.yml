@@ -125,13 +125,13 @@ jobs:
             archi: esp32
 
           # HatPIR (Hat-compatible boards)
-          - sketch: PlotToSerial
-            unit: HatPIR
-            board: m5stack_stickc_plus
-            platform-url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
-            platform-version: 3.3.12
-            platform: esp32
-            archi: esp32
+#          - sketch: PlotToSerial  # ESP32: represented by m5stack_stickc_plus2
+#            unit: HatPIR
+#            board: m5stack_stickc_plus
+#            platform-url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+#            platform-version: 3.3.12
+#            platform: esp32
+#            archi: esp32
           - sketch: PlotToSerial
             unit: HatPIR
             board: m5stack_stickc_plus2
@@ -139,13 +139,13 @@ jobs:
             platform-version: 3.3.12
             platform: esp32
             archi: esp32
-          - sketch: PlotToSerial
-            unit: HatPIR
-            board: m5stack_coreink
-            platform-url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
-            platform-version: 3.3.12
-            platform: esp32
-            archi: esp32
+#          - sketch: PlotToSerial  # ESP32: represented by m5stack_stickc_plus2
+#            unit: HatPIR
+#            board: m5stack_coreink
+#            platform-url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+#            platform-version: 3.3.12
+#            platform: esp32
+#            archi: esp32
           - sketch: PlotToSerial
             unit: HatPIR
             board: arduino_nesso_n1

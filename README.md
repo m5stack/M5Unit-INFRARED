@@ -126,7 +126,7 @@ Pick the variant with `menuconfig`:
 
 ```sh
 cd examples/UnitUnified/UnitIR/PlotToSerial        # or UnitIR/SendIR, UnitPIR/PlotToSerial
-idf.py set-target esp32s3                          # or esp32 / esp32c6 / esp32h2 / ...
+idf.py set-target esp32s3                          # or esp32 / esp32c5 / esp32c6 / esp32h2 / ...
 idf.py menuconfig
 # -> M5Unit-INFRARED IR example (or M5Unit-INFRARED PIR example) -> Target IR / Target unit -> choose ONE
 idf.py build flash monitor

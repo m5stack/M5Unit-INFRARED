@@ -126,10 +126,12 @@ jobs:
           #- { example: PlotToSerial, unit: HatPIR, board: CoreInk, framework: Arduino, espressif32: latest }      # espressif32: represented by StickCPlus
           - { example: PlotToSerial, unit: HatPIR, board: NessoN1, framework: Arduino, espressif32: latest }
 
-          # ViaPbHub (Core only)
-          - { example: ViaPbHub, unit: UnitPIR, board: Core, framework: Arduino, espressif32: latest }
-          - { example: ViaPbHub, unit: UnitOP, board: Core, framework: Arduino, espressif32: latest }
-          - { example: ViaPbHub, unit: UnitReflectiveIR, board: Core, framework: Arduino, espressif32: latest }
+          # ViaPbHub (UnitPIR / UnitOP / UnitReflectiveIR on one PbHub, Core only)
+          - { example: ViaPbHub, unit: "", board: Core, framework: Arduino, espressif32: latest }
+          #- { example: ViaPbHub, unit: "", board: CoreS3, framework: Arduino, espressif32: latest }  # Hub sources per chip are built by the M5Unit-HUB CI
+          #- { example: ViaPbHub, unit: "", board: NanoC6, framework: Arduino, espressif32: latest }  # Hub sources per chip are built by the M5Unit-HUB CI
+          #- { example: ViaPbHub, unit: "", board: NanoH2, framework: Arduino, espressif32: latest }  # Hub sources per chip are built by the M5Unit-HUB CI
+          #- { example: ViaPbHub, unit: "", board: Tab5, framework: Arduino, espressif32: latest }    # Hub sources per chip are built by the M5Unit-HUB CI
 
           # ViaPaHub (Core only)
           - { example: ViaPaHub, unit: UnitTmosPIR, board: Core, framework: Arduino, espressif32: latest }

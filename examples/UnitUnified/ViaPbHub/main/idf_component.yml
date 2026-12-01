@@ -1,4 +1,4 @@
-## Dependencies for the ESP-IDF build of the UnitPIR ViaPbHub example.
+## Dependencies for the ESP-IDF build of the ViaPbHub example.
 ## - M5Unit-INFRARED is taken from the local checkout (path) so the example builds against the
 ##   library in this repo. M5UnitUnified (and its transitive deps M5HAL / M5Utility) are pulled in via
 ##   M5Unit-INFRARED's own idf_component.yml (git main until the ESP Component Registry publish).
@@ -8,7 +8,7 @@
 dependencies:
   idf: ">=5.1"
   m5stack/M5Unit-INFRARED:
-    path: "../../../../.."
+    path: "../../../.."
   m5stack/M5Unit-HUB:
     git: https://github.com/m5stack/M5Unit-HUB.git
     version: main

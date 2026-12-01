@@ -55,6 +55,8 @@ See also examples using conventional methods here.
 |UnitReflectiveIR|OK||
 |UnitIR|NG|RMT (hardware-demodulated) not supported by PbHub|
 
+See also the [ViaPbHub](examples/UnitUnified/ViaPbHub) example (UnitPIR / UnitOP / UnitReflectiveIR on one PbHub)
+
 ## Support via [PaHub](https://docs.m5stack.com/en/unit/Unit-PaHub%20v2.1)
 
 |Unit|Support|Note|
@@ -67,10 +69,11 @@ See also [M5Unit-HUB](https://github.com/m5stack/M5Unit-HUB)
 See also [examples/UnitUnified](examples/UnitUnified)
 
 - **UnitTmosPIR (U185)**: `PlotToSerial`, `SimpleDisplay`, `ViaPaHub`
-- **UnitPIR (U004) / HatPIR (U054)**: `PlotToSerial`, `ViaPbHub` (UnitPIR only)
-- **UnitOP (U057/U058)**: `PlotToSerial`, `ViaPbHub`
-- **UnitReflectiveIR (U175)**: `PlotToSerial`, `ViaPbHub`
+- **UnitPIR (U004) / HatPIR (U054)**: `PlotToSerial`
+- **UnitOP (U057/U058)**: `PlotToSerial`
+- **UnitReflectiveIR (U175)**: `PlotToSerial`
 - **UnitIR (U002)**: `PlotToSerial`, `SendIR` (both support `-DUSING_BUILTIN_IR` for built-in IR)
+- **ViaPbHub**: UnitPIR (ch:3) / UnitOP (ch:4) / UnitReflectiveIR (ch:5) on one PbHub
 
 ### For ArduinoIDE settings
 You must choose a define symbol for the unit you will use.

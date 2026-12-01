@@ -173,10 +173,8 @@ jobs:
           - { sketch: PlotToSerial, unit: BuiltinIR, board: m5stack_sticks3, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }
           - { sketch: SendIR, unit: BuiltinIR, board: m5stack_sticks3, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }
 
-          # ViaPbHub (Core only)
-          - { sketch: ViaPbHub, unit: UnitPIR, board: m5stack_core, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }
-          - { sketch: ViaPbHub, unit: UnitOP, board: m5stack_core, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }
-          - { sketch: ViaPbHub, unit: UnitReflectiveIR, board: m5stack_core, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }
+          # ViaPbHub (UnitPIR / UnitOP / UnitReflectiveIR on one PbHub, Core only)
+          - { sketch: ViaPbHub, unit: "", board: m5stack_core, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }
 
           # ViaPaHub (Core only)
           - { sketch: ViaPaHub, unit: UnitTmosPIR, board: m5stack_core, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }

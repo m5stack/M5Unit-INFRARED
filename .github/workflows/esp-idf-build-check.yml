@@ -103,14 +103,8 @@ jobs:
             example_path: examples/UnitUnified/UnitIR/SendIR
             config: CONFIG_EXAMPLE_USING_BUILTIN_IR=y
           # ViaPbHub / ViaPaHub pull M5Unit-HUB from its main branch (git reference in main/idf_component.yml).
-          - label: UnitPIR ViaPbHub
-            example_path: examples/UnitUnified/UnitPIR/ViaPbHub
-            config: ''
-          - label: UnitOP ViaPbHub
-            example_path: examples/UnitUnified/UnitOP/ViaPbHub
-            config: ''
-          - label: UnitReflectiveIR ViaPbHub
-            example_path: examples/UnitUnified/UnitReflectiveIR/ViaPbHub
+          - label: ViaPbHub (UnitPIR / UnitOP / UnitReflectiveIR)
+            example_path: examples/UnitUnified/ViaPbHub
             config: ''
           - label: UnitTmosPIR ViaPaHub
             example_path: examples/UnitUnified/UnitTmosPIR/ViaPaHub

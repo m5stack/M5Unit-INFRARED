@@ -23,6 +23,9 @@ Unit OP180 is a 180° non-contact photoelectric limit switch. The unit has an in
 ### SKU: U002
 Unit IR is a compact short-range photoelectric transceiver unit integrating both infrared transmission and reception. It features a 940nm infrared emitting diode and a 38kHz hardware-demodulating receiver, supporting modulated transmission and automatic demodulation reception for standard infrared protocols such as NEC. The unit communicates via a Grove HY2.0-4P interface with an effective range of less than 5 meters, and incorporates LEGO-compatible mounting holes for flexible integration with LEGO structures or screw-based installation. Suitable for smart home control, infrared remote learning, and short-range inter-device communication.
 
+### SKU: U175
+Unit Reflective IR is a self-emitting and receiving infrared sensor unit, mainly used to detect the reflected infrared light of a target object, and outputs detection status via both analog and digital signals. Its unique design incorporates an onboard adjustable potentiometer for tuning the sensitivity of the digital output, allowing users to adjust the sensor's parameters as needed for increased flexibility and precision. This product is suitable for applications such as object detection, line tracking, distance measurement, and automation systems.
+
 ## Related Link
 See also examples using conventional methods here.
 
@@ -32,6 +35,7 @@ See also examples using conventional methods here.
 - [Unit OP90 & Datasheet](https://docs.m5stack.com/en/unit/OP.90)
 - [Unit OP180 & Datasheet](https://docs.m5stack.com/en/unit/OP180)
 - [Unit IR & Datasheet](https://docs.m5stack.com/en/unit/ir)
+- [Unit Reflective IR & Datasheet](https://docs.m5stack.com/en/unit/Unit_Reflective_IR)
 
 ### Required Libraries:
 - [M5UnitUnified](https://github.com/m5stack/M5UnitUnified)
@@ -48,6 +52,7 @@ See also examples using conventional methods here.
 |---|---|---|
 |UnitPIR|OK||
 |UnitOP|OK||
+|UnitReflectiveIR|OK||
 |UnitIR|NG|RMT (hardware-demodulated) not supported by PbHub|
 
 ## Support via [PaHub](https://docs.m5stack.com/en/unit/Unit-PaHub%20v2.1)
@@ -64,6 +69,7 @@ See also [examples/UnitUnified](examples/UnitUnified)
 - **UnitTmosPIR (U185)**: `PlotToSerial`, `SimpleDisplay`, `ViaPaHub`
 - **UnitPIR (U004) / HatPIR (U054)**: `PlotToSerial`, `ViaPbHub` (UnitPIR only)
 - **UnitOP (U057/U058)**: `PlotToSerial`, `ViaPbHub`
+- **UnitReflectiveIR (U175)**: `PlotToSerial`, `ViaPbHub`
 - **UnitIR (U002)**: `PlotToSerial`, `SendIR` (both support `-DUSING_BUILTIN_IR` for built-in IR)
 
 ### For ArduinoIDE settings
@@ -123,7 +129,7 @@ idf.py menuconfig
 idf.py build flash monitor
 ```
 
-The other examples (UnitTmosPIR PlotToSerial / SimpleDisplay / ViaPaHub, UnitOP PlotToSerial, ViaPbHub) have no variant; run `idf.py set-target <chip>` and `idf.py build flash monitor` directly.
+The other examples (UnitTmosPIR PlotToSerial / SimpleDisplay / ViaPaHub, UnitOP PlotToSerial, UnitReflectiveIR PlotToSerial, ViaPbHub) have no variant; run `idf.py set-target <chip>` and `idf.py build flash monitor` directly.
 
 
 ### Doxygen document

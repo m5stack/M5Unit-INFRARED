@@ -44,7 +44,7 @@ concurrency:
 
 jobs:
   build:
-    name: ${{ matrix.unit }}:${{ matrix.example }}@${{ matrix.board }}:${{ matrix.framework }}:${{ matrix.espressif32 }}
+    name: ${{ matrix.unit != '' && format('{0}:', matrix.unit) || '' }}${{ matrix.example }}@${{ matrix.board }}:${{ matrix.framework }}:${{ matrix.espressif32 }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
 
@@ -120,10 +120,10 @@ jobs:
           - { example: Builtin_SendIR, unit: "", board: NanoC6, framework: Arduino, espressif32: latest }
 
           # HatPIR (USING_HAT_PIR example branch, addHatPIR): one board per platform
-          - { example: PlotToSerial, unit: HatPIR, board: StickCPlus, framework: Arduino, espressif32: latest }
-          #- { example: PlotToSerial, unit: HatPIR, board: StickCPlus2, framework: Arduino, espressif32: latest }  # espressif32: represented by StickCPlus
-          #- { example: PlotToSerial, unit: HatPIR, board: StickS3, framework: Arduino, espressif32: latest }      # espressif32: represented by StickCPlus
-          #- { example: PlotToSerial, unit: HatPIR, board: CoreInk, framework: Arduino, espressif32: latest }      # espressif32: represented by StickCPlus
+          #- { example: PlotToSerial, unit: HatPIR, board: StickCPlus, framework: Arduino, espressif32: latest }  # ESP32: represented by StickCPlus2
+          - { example: PlotToSerial, unit: HatPIR, board: StickCPlus2, framework: Arduino, espressif32: latest }
+          - { example: PlotToSerial, unit: HatPIR, board: StickS3, framework: Arduino, espressif32: latest }
+          #- { example: PlotToSerial, unit: HatPIR, board: CoreInk, framework: Arduino, espressif32: latest }     # ESP32: represented by StickCPlus2
           - { example: PlotToSerial, unit: HatPIR, board: NessoN1, framework: Arduino, espressif32: latest }
 
           # ViaPbHub (UnitPIR / UnitOP / UnitReflectiveIR on one PbHub, Core only)

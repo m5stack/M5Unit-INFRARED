@@ -4,7 +4,7 @@
 ##   M5Unit-INFRARED's own idf_component.yml (git main until the ESP Component Registry publish).
 ## - M5Unit-HUB (UnitPbHub) is an example-only dependency; not on the ESP Component Registry yet, so
 ##   the main branch is referenced via git.
-## - M5Unified >=0.2.17 declares M5GFX as a transitive dependency in its idf_component.yml.
+## - M5Unified >=0.3.1 declares M5GFX >=0.3.1 as a transitive dependency in its idf_component.yml.
 dependencies:
   idf: ">=5.1"
   m5stack/M5Unit-INFRARED:
@@ -12,4 +12,4 @@ dependencies:
   m5stack/M5Unit-HUB:
     git: https://github.com/m5stack/M5Unit-HUB.git
     version: main
-  m5stack/M5Unified: ">=0.2.17"
+  m5stack/M5Unified: ">=0.3.1"

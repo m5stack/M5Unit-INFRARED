@@ -1,4 +1,4 @@
-# ESP-IDF component manifest for M5Unit-INFRARED.
+# ESP-IDF component registration for M5Unit-INFRARED.
 # Upstream: https://github.com/m5stack/M5Unit-INFRARED
 #
 # UnitTmosPIR (STHS34PF80, I2C), UnitPIR / HatPIR (AS312, GPIO), UnitOP (ITR9606, GPIO),

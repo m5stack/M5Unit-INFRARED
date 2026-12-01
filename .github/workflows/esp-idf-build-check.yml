@@ -87,6 +87,9 @@ jobs:
           - label: UnitOP PlotToSerial
             example_path: examples/UnitUnified/UnitOP/PlotToSerial
             config: ''
+          - label: UnitReflectiveIR PlotToSerial
+            example_path: examples/UnitUnified/UnitReflectiveIR/PlotToSerial
+            config: ''
           - label: UnitIR PlotToSerial (UnitIR)
             example_path: examples/UnitUnified/UnitIR/PlotToSerial
             config: CONFIG_EXAMPLE_USING_UNIT_IR=y
@@ -105,6 +108,9 @@ jobs:
             config: ''
           - label: UnitOP ViaPbHub
             example_path: examples/UnitUnified/UnitOP/ViaPbHub
+            config: ''
+          - label: UnitReflectiveIR ViaPbHub
+            example_path: examples/UnitUnified/UnitReflectiveIR/ViaPbHub
             config: ''
           - label: UnitTmosPIR ViaPaHub
             example_path: examples/UnitUnified/UnitTmosPIR/ViaPaHub

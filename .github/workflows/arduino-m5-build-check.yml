@@ -65,12 +65,14 @@ jobs:
           - UnitTmosPIR
           - UnitPIR
           - UnitOP
+          - UnitReflectiveIR
           - UnitIR
 
         exclude:
           - { sketch: SendIR, unit: UnitTmosPIR }
           - { sketch: SendIR, unit: UnitPIR }
           - { sketch: SendIR, unit: UnitOP }
+          - { sketch: SendIR, unit: UnitReflectiveIR }
 
         board:
           # Reduced from 22 to 8 boards: one per compile config (chip arch) plus boards whose FQBN
@@ -174,6 +176,7 @@ jobs:
           # ViaPbHub (Core only)
           - { sketch: ViaPbHub, unit: UnitPIR, board: m5stack_core, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }
           - { sketch: ViaPbHub, unit: UnitOP, board: m5stack_core, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }
+          - { sketch: ViaPbHub, unit: UnitReflectiveIR, board: m5stack_core, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }
 
           # ViaPaHub (Core only)
           - { sketch: ViaPaHub, unit: UnitTmosPIR, board: m5stack_core, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }

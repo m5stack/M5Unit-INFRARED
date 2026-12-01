@@ -61,12 +61,14 @@ jobs:
           - UnitTmosPIR
           - UnitPIR
           - UnitOP
+          - UnitReflectiveIR
           - UnitIR
 
         exclude:
           - { example: SendIR, unit: UnitTmosPIR }
           - { example: SendIR, unit: UnitPIR }
           - { example: SendIR, unit: UnitOP }
+          - { example: SendIR, unit: UnitReflectiveIR }
 
         # Reduced from 19 to 5 boards: one per distinct compile config (toolchain x chip arch).
         # The other boards differ only in variant headers and select their wiring at runtime
@@ -127,6 +129,7 @@ jobs:
           # ViaPbHub (Core only)
           - { example: ViaPbHub, unit: UnitPIR, board: Core, framework: Arduino, espressif32: latest }
           - { example: ViaPbHub, unit: UnitOP, board: Core, framework: Arduino, espressif32: latest }
+          - { example: ViaPbHub, unit: UnitReflectiveIR, board: Core, framework: Arduino, espressif32: latest }
 
           # ViaPaHub (Core only)
           - { example: ViaPaHub, unit: UnitTmosPIR, board: Core, framework: Arduino, espressif32: latest }

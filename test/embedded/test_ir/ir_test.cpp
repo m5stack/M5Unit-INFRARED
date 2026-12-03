@@ -775,6 +775,27 @@ TEST_F(TestAutoDetect, DetectsMitsubishi)
     EXPECT_EQ(result.command, 0xE240U);
 }
 
+// The frame settings used by UnitIR::send() follow the last detected protocol
+TEST_F(TestAutoDetect, ForwardsFrameSettingsOfDetectedProtocol)
+{
+    // Startup: NEC (single frame, no gap)
+    EXPECT_EQ(codec.minFrames(), nec.minFrames());
+    EXPECT_EQ(codec.frameGapUs(), nec.frameGapUs());
+
+    DecodeResult result{};
+    auto sirc_items = sirc12.encode(0x01, 0x15, false);
+    EXPECT_TRUE(codec.decode(sirc_items.data(), sirc_items.size(), result));
+    EXPECT_EQ(codec.minFrames(), sirc12.minFrames());
+    EXPECT_EQ(codec.frameGapUs(), sirc12.frameGapUs());
+    EXPECT_FLOAT_EQ(codec.carrierDuty(), sirc12.carrierDuty());
+    EXPECT_EQ(codec.carrierFrequencyHz(), sirc12.carrierFrequencyHz());
+
+    auto mitsubishi_items = mitsubishi.encode(0, 0xE240, false);
+    EXPECT_TRUE(codec.decode(mitsubishi_items.data(), mitsubishi_items.size(), result));
+    EXPECT_EQ(codec.minFrames(), mitsubishi.minFrames());
+    EXPECT_EQ(codec.frameGapUs(), mitsubishi.frameGapUs());
+}
+
 TEST_F(TestAutoDetect, NECRepeat)
 {
     auto items = nec.encodeRepeat();
@@ -881,6 +902,33 @@ TEST(TestUnitIRMove, SetOwnDefaultCodecStaysMoveSafe)
     UnitIR dst(std::move(*src));
     src.reset();
     EXPECT_EQ(&dst.codec(), &dst.defaultCodec());
+}
+
+// The built-in auto-detect codec must refer to its own protocol codecs after a move
+TEST(TestUnitIRMove, MoveKeepsOwnLastCodec)
+{
+    std::unique_ptr<UnitIR> src(new UnitIR());
+    UnitIR dst(std::move(*src));
+    EXPECT_EQ(dst.defaultCodec().lastCodec(), &dst.defaultCodec().nec());
+    src.reset();
+    EXPECT_EQ(dst.codec().carrierFrequencyHz(), 38000U);
+    EXPECT_FALSE(dst.codec().encode(0x04, 0x08, false).empty());
+}
+
+TEST(TestUnitIRMove, MoveKeepsDetectedProtocol)
+{
+    SircCodec sirc12{SircCodec::Variant::SIRC12};
+    auto items = sirc12.encode(0x01, 0x15, false);
+
+    std::unique_ptr<UnitIR> src(new UnitIR());
+    DecodeResult result{};
+    EXPECT_TRUE(src->defaultCodec().decode(items.data(), items.size(), result));
+
+    UnitIR dst;
+    dst = std::move(*src);
+    EXPECT_EQ(dst.defaultCodec().lastCodec(), &dst.defaultCodec().sirc());
+    src.reset();
+    EXPECT_EQ(dst.codec().minFrames(), sirc12.minFrames());
 }
 
 TEST(TestUnitIRMove, MoveKeepsExternalCodec)

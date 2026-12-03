@@ -19,10 +19,13 @@ m5::unit::UnitReflectiveIR unit;
 
 uint32_t detect_count{};
 
-// Last values drawn on the screen
-bool drawn_detected{};
-uint16_t drawn_analog{};
-uint32_t drawn_count{};
+// Analog-only refresh interval (detection changes are drawn immediately)
+constexpr uint32_t DRAW_INTERVAL_LCD_MS{200};
+constexpr uint32_t DRAW_INTERVAL_EPD_MS{2000};  // e-paper refreshes slowly
+uint32_t draw_interval_ms{DRAW_INTERVAL_LCD_MS};
+
+bool drawn_detected{};  // Detection state last drawn on the screen
+m5::utility::elapsed_time_t last_draw_ms{};
 
 LGFX_Sprite sprite;
 
@@ -72,8 +75,7 @@ void update_display(const bool detected, const uint16_t analog)
     lcd.endWrite();
 
     drawn_detected = detected;
-    drawn_analog   = analog;
-    drawn_count    = detect_count;
+    last_draw_ms   = m5::utility::millis();
 }
 
 }  // namespace
@@ -82,6 +84,8 @@ void setup()
 {
     M5.begin();
     M5.setTouchButtonHeightByRatio(100);
+
+    draw_interval_ms = lcd.isEPD() ? DRAW_INTERVAL_EPD_MS : DRAW_INTERVAL_LCD_MS;
 
     // The screen shall be in landscape mode
     if (lcd.height() > lcd.width()) {
@@ -129,11 +133,9 @@ void loop()
         const uint16_t analog = unit.analog();
         M5.Log.printf(">Analog:%u\n>Detected:%u\n", analog, detected ? 1u : 0u);
 
-        // Redraw only when the shown values change. The analog value changes on almost every update,
-        // so on e-paper (slow refresh) it is redrawn only together with the detection state or count
-        const bool state_changed  = detected != drawn_detected || detect_count != drawn_count;
-        const bool analog_changed = analog != drawn_analog && !lcd.isEPD();
-        if (state_changed || analog_changed) {
+        // Redraw at once when the detection state (and with it the count) changes; otherwise refresh the
+        // analog value at most every draw_interval_ms
+        if (detected != drawn_detected || m5::utility::elapsedSince(last_draw_ms) >= draw_interval_ms) {
             update_display(detected, analog);
         }
     }

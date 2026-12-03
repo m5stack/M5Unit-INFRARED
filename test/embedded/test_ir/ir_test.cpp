@@ -946,6 +946,61 @@ TEST(TestUnitIRMove, MoveKeepsExternalCodec)
     EXPECT_EQ(&dst.codec(), &dst.defaultCodec());
 }
 
+// Self-move assignment must leave the unit usable with its own built-in codec
+TEST(TestUnitIRMove, SelfMoveAssignStaysUsable)
+{
+    UnitIR unit;
+    UnitIR& alias = unit;  // Indirection avoids -Wself-move
+    unit          = std::move(alias);
+
+    EXPECT_EQ(&unit.codec(), &unit.defaultCodec());
+    EXPECT_EQ(unit.defaultCodec().lastCodec(), &unit.defaultCodec().nec());
+    EXPECT_EQ(unit.codec().carrierFrequencyHz(), 38000U);
+    EXPECT_FALSE(unit.codec().encode(0x04, 0x08, false).empty());
+}
+
+// config_t set before a move is kept by the moved-to unit
+TEST(TestUnitIRMove, MoveKeepsConfig)
+{
+    UnitIR::config_t cfg{};
+    cfg.tick_ns             = 500;
+    cfg.rx_ring_buffer_size = 2048;
+    cfg.rx_idle_threshold   = 15000;
+    cfg.rx_filter_threshold = 100;
+    cfg.rx_min_item_count   = 4;
+    cfg.rx_invert_level     = false;
+    cfg.rx_pull             = gpio::RxPull::Up;
+
+    auto check = [&cfg](const UnitIR& u) {
+        const auto c = u.config();
+        EXPECT_EQ(c.tick_ns, cfg.tick_ns);
+        EXPECT_EQ(c.rx_ring_buffer_size, cfg.rx_ring_buffer_size);
+        EXPECT_EQ(c.rx_idle_threshold, cfg.rx_idle_threshold);
+        EXPECT_EQ(c.rx_filter_threshold, cfg.rx_filter_threshold);
+        EXPECT_EQ(c.rx_min_item_count, cfg.rx_min_item_count);
+        EXPECT_EQ(c.rx_invert_level, cfg.rx_invert_level);
+        EXPECT_EQ(c.rx_pull, cfg.rx_pull);
+    };
+
+    // Move construct
+    {
+        std::unique_ptr<UnitIR> src(new UnitIR());
+        src->config(cfg);
+        UnitIR dst(std::move(*src));
+        src.reset();
+        check(dst);
+    }
+    // Move assign
+    {
+        std::unique_ptr<UnitIR> src(new UnitIR());
+        src->config(cfg);
+        UnitIR dst;
+        dst = std::move(*src);
+        src.reset();
+        check(dst);
+    }
+}
+
 // ============================================================
 // UnitIR component tests (requires hardware)
 // ============================================================

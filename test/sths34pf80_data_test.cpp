@@ -13,7 +13,7 @@
 
 using m5::unit::sths34pf80::Data;
 
-TEST(DataTest, RawConversion)
+TEST(STHS34PF80Data, RawConversion)
 {
     Data d{};
     d.sensitivity = 2048;
@@ -90,7 +90,7 @@ TEST(DataTest, RawConversion)
 }
 
 // Zero sensitivity produces NaN
-TEST(DataTest, ZeroSensitivity)
+TEST(STHS34PF80Data, ZeroSensitivity)
 {
     Data d{};
     d.sensitivity = 0;

@@ -10,11 +10,12 @@
 #ifndef M5_UNIT_INFRARED_UNIT_STHS34PF80_HPP
 #define M5_UNIT_INFRARED_UNIT_STHS34PF80_HPP
 
-#include "unit_STHS34PF80_data.hpp"
+#include <limits>  // NaN
+
 #include <M5UnitComponent.hpp>
 #include <m5_utility/container/circular_buffer.hpp>
-#include <limits>  // NaN
-#include <array>
+
+#include "unit_STHS34PF80_data.hpp"
 
 namespace m5 {
 namespace unit {

@@ -9,6 +9,7 @@
 */
 #include "unit_IR.hpp"
 #include <M5Utility.hpp>
+#include <cstdint>
 #include <cstring>
 #include <esp_heap_caps.h>
 
@@ -98,8 +99,13 @@ bool UnitIR::begin()
     if (rx_valid) {
         // Allocate RX buffer (4-byte aligned). The adapter writes a 2-byte length followed by the items,
         // so 2 bytes of front padding are added to place the items on a 4-byte boundary (see read_rx)
-        uint16_t buf_bytes = (_cfg.rx_ring_buffer_size + RX_FRONT_PAD + 3) & ~3;
-        auto* rx_buf       = static_cast<uint8_t*>(heap_caps_aligned_alloc(4, buf_bytes, MALLOC_CAP_8BIT));
+        const uint32_t buf_bytes32{(static_cast<uint32_t>(_cfg.rx_ring_buffer_size) + RX_FRONT_PAD + 3) & ~3U};
+        if (buf_bytes32 > UINT16_MAX) {
+            M5_LIB_LOGE("rx_ring_buffer_size %u is too large", _cfg.rx_ring_buffer_size);
+            return false;
+        }
+        const uint16_t buf_bytes{static_cast<uint16_t>(buf_bytes32)};
+        auto* rx_buf = static_cast<uint8_t*>(heap_caps_aligned_alloc(4, buf_bytes, MALLOC_CAP_8BIT));
         if (!rx_buf) {
             M5_LIB_LOGE("Failed to allocate rx buffer (%u bytes)", buf_bytes);
             return false;
@@ -192,9 +198,7 @@ bool UnitIR::send(uint16_t address, uint16_t command, uint8_t frames)
     ir::item_container_type burst;
     burst.reserve(single.size() * n);
     for (uint8_t i = 0; i < n; ++i) {
-        for (const auto& it : single) {
-            burst.push_back(it);
-        }
+        burst.insert(burst.end(), single.begin(), single.end());
         if (i < n - 1 && !burst.empty() && gap > 0) {
             burst.back().duration1 = gap;
             burst.back().level1    = 0;
@@ -210,12 +214,12 @@ bool UnitIR::sendRaw(const gpio::m5_rmt_item_t* items, uint32_t num)
     }
 
     // Estimate timeout: sum of all durations + margin
-    uint32_t total_us = 0;
+    uint32_t total_us{0};
     for (uint32_t i = 0; i < num; ++i) {
         total_us += items[i].duration0 + items[i].duration1;
     }
     total_us += 10000;  // 10ms margin
-    TickType_t wait = pdMS_TO_TICKS((total_us + 999) / 1000);
+    const TickType_t wait{pdMS_TO_TICKS((total_us + 999) / 1000)};
 
     return writeWithTransaction(reinterpret_cast<const uint8_t*>(items), num * sizeof(m5_rmt_item_t), wait) ==
            m5::hal::error::error_t::OK;

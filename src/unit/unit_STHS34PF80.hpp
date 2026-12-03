@@ -404,7 +404,7 @@ public:
       @param[out] lpf_m For motion detection
       @param[out] lpf_p For presence detection
       @param[out] lpf_a_t For ambient temperature shock detection
-      @return True if successful
+      @return True if successful. False if the read fails or a field holds the reserved value 0b111
      */
     bool readLowPassFilter(sths34pf80::LowPassFilter& lpf_p_m, sths34pf80::LowPassFilter& lpf_m,
                            sths34pf80::LowPassFilter& lpf_p, sths34pf80::LowPassFilter& lpf_a_t);

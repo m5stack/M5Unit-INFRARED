@@ -216,14 +216,23 @@ bool UnitSTHS34PF80::readLowPassFilter(sths34pf80::LowPassFilter& lpf_p_m, sths3
     lpf_p_m = lpf_m = lpf_p = lpf_a_t = LowPassFilter::ODR9;
 
     uint8_t v[2]{};
-    if (readRegister(LPF1_REG, v, 2, 0)) {
-        lpf_p_m = static_cast<LowPassFilter>((v[0] >> 3) & 0x07);
-        lpf_m   = static_cast<LowPassFilter>(v[0] & 0x07);
-        lpf_p   = static_cast<LowPassFilter>((v[1] >> 3) & 0x07);
-        lpf_a_t = static_cast<LowPassFilter>(v[1] & 0x07);
-        return true;
+    if (!readRegister(LPF1_REG, v, 2, 0)) {
+        return false;
     }
-    return false;
+    const uint8_t raw[4]{static_cast<uint8_t>((v[0] >> 3) & 0x07), static_cast<uint8_t>(v[0] & 0x07),
+                         static_cast<uint8_t>((v[1] >> 3) & 0x07), static_cast<uint8_t>(v[1] & 0x07)};
+    // 0b111 is reserved and has no LowPassFilter value
+    for (const auto r : raw) {
+        if (r > static_cast<uint8_t>(LowPassFilter::ODR800)) {
+            M5_LIB_LOGE("Reserved LPF value: %02X %02X", v[0], v[1]);
+            return false;
+        }
+    }
+    lpf_p_m = static_cast<LowPassFilter>(raw[0]);
+    lpf_m   = static_cast<LowPassFilter>(raw[1]);
+    lpf_p   = static_cast<LowPassFilter>(raw[2]);
+    lpf_a_t = static_cast<LowPassFilter>(raw[3]);
+    return true;
 }
 
 bool UnitSTHS34PF80::writeLowPassFilter(const sths34pf80::LowPassFilter lpf_p_m, const sths34pf80::LowPassFilter lpf_m,

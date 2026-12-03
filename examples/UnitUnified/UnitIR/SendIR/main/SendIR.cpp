@@ -27,6 +27,14 @@
 #include <esp_random.h>                                // esp_random() (implicitly included by Arduino, not by ESP-IDF)
 #include <wiring/m5_unit_unified_infrared_wiring.hpp>  // board-aware connection helpers (include last)
 
+// *************************************************************
+// Uncomment to use the board's built-in IR instead of Unit IR (U002)
+// *************************************************************
+#if !defined(USING_BUILTIN_IR)
+// For built-in IR of the board (StickS3 / AtomS3 / NanoC6 ...)
+// #define USING_BUILTIN_IR
+#endif
+
 namespace {
 auto& lcd = M5.Display;
 m5::unit::UnitUnified Units;

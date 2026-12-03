@@ -118,63 +118,75 @@ struct Data {
     uint16_t sensitivity{};  //!< Sensitivity value (NOT RAW)
 
     //! @brief TOBJECT raw value
+    //! @return Raw TOBJECT value
     inline int16_t object() const
     {
         return static_cast<int16_t>((raw[1] << 8) | raw[0]);
     }
     //! @brief Object temperature (degrees Celsius)
+    //! @return Temperature in degrees Celsius, or NaN if sensitivity is 0
     inline float objectTemperature() const
     {
         return sensitivity ? object() / static_cast<float>(sensitivity) : std::numeric_limits<float>::quiet_NaN();
     }
     //! @brief TAMBIENT raw value
+    //! @return Raw TAMBIENT value
     inline int16_t ambient() const
     {
         return static_cast<int16_t>((raw[3] << 8) | raw[2]);
     }
     //! @brief Ambient temperature (degrees Celsius)
+    //! @return Temperature in degrees Celsius, or NaN if sensitivity is 0
     inline float ambientTemperature() const
     {
         // It is possible without sensitivity, but the absence of sensitivity is an error
         return sensitivity ? ambient() / 100.f /* Fixed value */ : std::numeric_limits<float>::quiet_NaN();
     }
     //! @brief TOBJ_COMP raw value (Disabled if wide mode)
+    //! @return Raw TOBJ_COMP value
     inline int16_t compensated_object() const
     {
         return static_cast<int16_t>((raw[5] << 8) | raw[4]);
     }
     //! @brief Compensated object temperature (degrees Celsius)
+    //! @return Temperature in degrees Celsius, or NaN if sensitivity is 0
     inline float compensatedObjectTemperature() const
     {
         return sensitivity ? compensated_object() / static_cast<float>(sensitivity)
                            : std::numeric_limits<float>::quiet_NaN();
     }
     //! @brief TPRESENCE raw value
+    //! @return Raw TPRESENCE value
     inline int16_t presence() const
     {
         return static_cast<int16_t>((raw[7] << 8) | raw[6]);
     }
     //! @brief TMOTION raw value
+    //! @return Raw TMOTION value
     inline int16_t motion() const
     {
         return static_cast<int16_t>((raw[9] << 8) | raw[8]);
     }
     //! @brief TAMB_SHOCK raw value
+    //! @return Raw TAMB_SHOCK value
     inline int16_t ambient_shock() const
     {
         return static_cast<int16_t>((raw[11] << 8) | raw[10]);
     }
     //! @brief Presence detection flag
+    //! @return True if presence is detected
     inline bool isPresence() const
     {
         return raw[12] & PRES_FLAG;
     }
     //! @brief Motion detection flag
+    //! @return True if motion is detected
     inline bool isMotion() const
     {
         return raw[12] & MOT_FLAG;
     }
     //! @brief Ambient shock detection flag
+    //! @return True if ambient shock is detected
     inline bool isAmbientShock() const
     {
         return raw[12] & TAMB_SHOCK_FLAG;
@@ -274,61 +286,73 @@ public:
     ///@name Measurement data by periodic
     ///@{
     //! @brief Oldest TOBJECT
+    //! @return Oldest raw TOBJECT value, or 0 if no data
     inline int16_t object() const
     {
         return !empty() ? oldest().object() : 0;
     }
     //! @brief Oldest object temperature
+    //! @return Oldest object temperature in degrees Celsius, or NaN if no data
     inline float objectTemperature() const
     {
         return !empty() ? oldest().objectTemperature() : std::numeric_limits<float>::quiet_NaN();
     }
     //! @brief Oldest TAMBIENT
+    //! @return Oldest raw TAMBIENT value, or 0 if no data
     inline int16_t ambient() const
     {
         return !empty() ? oldest().ambient() : 0;
     }
     //! @brief Oldest ambient temperature
+    //! @return Oldest ambient temperature in degrees Celsius, or NaN if no data
     inline float ambientTemperature() const
     {
         return !empty() ? oldest().ambientTemperature() : std::numeric_limits<float>::quiet_NaN();
     }
     //! @brief Oldest TOBJ_COMP
+    //! @return Oldest raw TOBJ_COMP value, or 0 if no data
     inline int16_t compensated_object() const
     {
         return !empty() ? oldest().compensated_object() : 0;
     }
     //! @brief Oldest compensated object temperature
+    //! @return Oldest compensated object temperature in degrees Celsius, or NaN if no data
     inline float compensatedObjectTemperature() const
     {
         return !empty() ? oldest().compensatedObjectTemperature() : std::numeric_limits<float>::quiet_NaN();
     }
     //! @brief Oldest TPRESENCE
+    //! @return Oldest raw TPRESENCE value, or 0 if no data
     inline int16_t presence() const
     {
         return !empty() ? oldest().presence() : 0;
     }
     //! @brief Oldest TMOTION
+    //! @return Oldest raw TMOTION value, or 0 if no data
     inline int16_t motion() const
     {
         return !empty() ? oldest().motion() : 0;
     }
     //! @brief Oldest TAMB_SHOCK
+    //! @return Oldest raw TAMB_SHOCK value, or 0 if no data
     inline int16_t ambient_shock() const
     {
         return !empty() ? oldest().ambient_shock() : 0;
     }
     //! @brief Oldest presence detection
+    //! @return True if presence is detected in the oldest data, false if no data
     inline bool isPresence() const
     {
         return !empty() ? oldest().isPresence() : false;
     }
     //! @brief Oldest motion detection
+    //! @return True if motion is detected in the oldest data, false if no data
     inline bool isMotion() const
     {
         return !empty() ? oldest().isMotion() : false;
     }
     //! @brief Oldest ambient shock detection
+    //! @return True if ambient shock is detected in the oldest data, false if no data
     inline bool isAmbientShock() const
     {
         return !empty() ? oldest().isAmbientShock() : false;
@@ -340,7 +364,7 @@ public:
     /*!
       @brief Start periodic measurement
       @param mode Gain mode
-      @param odr Object data rate
+      @param odr Output data rate
       @param comp_type Enables the embedded linear algorithm if true (Valid only in default gain mode)
       @param abs Selects the absolute value in the presence detection algorithm if true
       @return True if successful
@@ -592,6 +616,8 @@ public:
 
     //! @brief Software reset
     //! @return True if successful
+    //! @note Stops periodic measurement (or powers down the ODR) before resetting,
+    //! then resets the algorithm and reloads the sensitivity
     bool softReset();
 
 protected:

@@ -242,6 +242,15 @@ bool UnitSTHS34PF80::writeLowPassFilter(const sths34pf80::LowPassFilter lpf_p_m,
         return false;
     }
 
+    // 0b111 is reserved and has no LowPassFilter value
+    const uint8_t lpf_max{m5::stl::to_underlying(LowPassFilter::ODR800)};
+    if (m5::stl::to_underlying(lpf_p_m) > lpf_max || m5::stl::to_underlying(lpf_m) > lpf_max ||
+        m5::stl::to_underlying(lpf_p) > lpf_max || m5::stl::to_underlying(lpf_a_t) > lpf_max) {
+        M5_LIB_LOGE("Invalid LPF value: %u,%u,%u,%u", m5::stl::to_underlying(lpf_p_m), m5::stl::to_underlying(lpf_m),
+                    m5::stl::to_underlying(lpf_p), m5::stl::to_underlying(lpf_a_t));
+        return false;
+    }
+
     if (m5::stl::to_underlying(lpf_p_m) >= m5::stl::to_underlying(lpf_m) ||
         m5::stl::to_underlying(lpf_p_m) >= m5::stl::to_underlying(lpf_p)) {
         M5_LIB_LOGE(

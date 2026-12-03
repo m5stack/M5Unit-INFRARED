@@ -414,7 +414,7 @@ public:
       @param lpf_m For motion detection
       @param lpf_p For presence detection
       @param lpf_a_t For ambient temperature shock detection
-      @return True if successful
+      @return True if successful. False if any value is not a LowPassFilter enumerator
       @warning The value of ODR/n for lpf_p_m must be greater than the value of ODR/n for lpf_m and lpf_p
       @warning During periodic detection runs, an error is returned
     */

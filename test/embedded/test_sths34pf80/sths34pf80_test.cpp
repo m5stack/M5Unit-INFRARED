@@ -853,3 +853,37 @@ TEST_F(TestSTHS34PF80, MaximumODR)
     EXPECT_EQ(UnitSTHS34PF80::maximum_odr(ObjectTemperatureAverage::Samples1024), ODR::Rate1);
     EXPECT_EQ(UnitSTHS34PF80::maximum_odr(ObjectTemperatureAverage::Samples2048), ODR::Rate0_5);
 }
+
+// Reserved LPF value 0b111 has no LowPassFilter enumerator: rejected on write and on read
+TEST_F(TestSTHS34PF80, LowPassFilterRejectsReserved)
+{
+    SCOPED_TRACE(ustr);
+
+    using LPF = LowPassFilter;
+    const LPF reserved{static_cast<LPF>(7)};
+
+    EXPECT_TRUE(unit->stopPeriodicMeasurement());
+
+    LPF prev[4]{};
+    EXPECT_TRUE(unit->readLowPassFilter(prev[0], prev[1], prev[2], prev[3]));
+
+    // Write side: nothing is written
+    EXPECT_FALSE(unit->writeLowPassFilter(LPF::ODR9, LPF::ODR20, LPF::ODR20, reserved));
+    EXPECT_FALSE(unit->writeLowPassFilter(LPF::ODR9, LPF::ODR20, reserved, LPF::ODR9));
+    LPF lpf[4]{};
+    EXPECT_TRUE(unit->readLowPassFilter(lpf[0], lpf[1], lpf[2], lpf[3]));
+    for (int i = 0; i < 4; ++i) {
+        EXPECT_EQ(lpf[i], prev[i]) << i;
+    }
+
+    // Read side: a reserved field written directly to the register is reported as an error
+    const uint8_t raw[2]{0x07 /* LPF_M = 0b111 */, 0x00};
+    EXPECT_TRUE(unit->writeRegister(command::LPF1_REG, raw, 2));
+    EXPECT_FALSE(unit->readLowPassFilter(lpf[0], lpf[1], lpf[2], lpf[3]));
+    for (int i = 0; i < 4; ++i) {
+        EXPECT_EQ(lpf[i], LPF::ODR9) << i;
+    }
+
+    // Restore
+    EXPECT_TRUE(unit->writeLowPassFilter(prev[0], prev[1], prev[2], prev[3]));
+}

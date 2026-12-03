@@ -120,6 +120,10 @@ void setup()
         M5_LOGE("Failed to add children");
         m5::unit::wiring::failStop();
     }
+    // Run the PaHub at the lowest clock of the units behind it
+    auto hcfg  = hub.component_config();
+    hcfg.clock = std::min(hcfg.clock, unit.component_config().clock);
+    hub.component_config(hcfg);
 
     // Board-aware I2C for the PaHub: NessoN1 -> PortB GROVE (SoftwareI2C), NanoC6/NanoH2 -> Ex_I2C,
     // others -> Wire. The UnitTmosPIR is reached through the hub (added above), so only the hub is added here.

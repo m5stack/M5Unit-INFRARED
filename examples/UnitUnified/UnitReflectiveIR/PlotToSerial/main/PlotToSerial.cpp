@@ -19,6 +19,11 @@ m5::unit::UnitReflectiveIR unit;
 
 uint32_t detect_count{};
 
+// Last values drawn on the screen
+bool drawn_detected{};
+uint16_t drawn_analog{};
+uint32_t drawn_count{};
+
 LGFX_Sprite sprite;
 
 // Palette indices
@@ -65,6 +70,10 @@ void update_display(const bool detected, const uint16_t analog)
     lcd.startWrite();
     sprite.pushSprite(&lcd, 0, 0);
     lcd.endWrite();
+
+    drawn_detected = detected;
+    drawn_analog   = analog;
+    drawn_count    = detect_count;
 }
 
 }  // namespace
@@ -116,8 +125,17 @@ void loop()
         if (unit.wasReleased()) {
             M5_LOGI("Released");
         }
-        M5.Log.printf(">Analog:%u\n>Detected:%u\n", unit.analog(), unit.isDetected() ? 1u : 0u);
-        update_display(unit.isDetected(), unit.analog());
+        const bool detected   = unit.isDetected();
+        const uint16_t analog = unit.analog();
+        M5.Log.printf(">Analog:%u\n>Detected:%u\n", analog, detected ? 1u : 0u);
+
+        // Redraw only when the shown values change. The analog value changes on almost every update,
+        // so on e-paper (slow refresh) it is redrawn only together with the detection state or count
+        const bool state_changed  = detected != drawn_detected || detect_count != drawn_count;
+        const bool analog_changed = analog != drawn_analog && !lcd.isEPD();
+        if (state_changed || analog_changed) {
+            update_display(detected, analog);
+        }
     }
 }
 

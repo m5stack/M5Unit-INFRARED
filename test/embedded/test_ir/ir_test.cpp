@@ -270,7 +270,7 @@ TEST_F(TestSircCodec, DecodeRejectsGarbage)
     EXPECT_FALSE(codec12.decode(garbage, 20, result));
 }
 
-// decode() synchronises the internal `_variant` to the detected one so that
+// decode() synchronizes the internal `_variant` to the detected one so that
 // a subsequent encode() on the same codec instance emits the matching width.
 // This matters when AutoDetectCodec's internal SircCodec receives e.g. SIRC20
 // and the user then wants to echo the command back.
@@ -1032,7 +1032,7 @@ TEST_F(TestUnitIR, Update)
 // Optional self-loopback test (disabled by default).
 // To enable, rename to `SelfLoopback` and ensure the IR LED is aimed at the
 // VS1838B (e.g. Unit IR module powered on both TX and RX pins, or an external
-// loopback mirror). GoogleTest recognises the `DISABLED_` prefix and skips it
+// loopback mirror). GoogleTest recognizes the `DISABLED_` prefix and skips it
 // during normal runs; execute with `--gtest_also_run_disabled_tests` when
 // hardware is configured.
 TEST_F(TestUnitIR, DISABLED_SelfLoopback)

@@ -66,6 +66,7 @@ public:
     virtual bool begin() override;
     //! @brief Update the unit
     //! @param force If true, force a read regardless of the interval
+    //! @note Reads only while periodic measurement is running
     virtual void update(const bool force = false) override;
 
     ///@name Settings for begin
@@ -100,7 +101,8 @@ public:
     //! @brief Latest detection state
     //! @return True if an object is detected (digital output is LOW). False if no data
     //! @note The detection distance is set by the on-board trimpot.
-    //!       If the unit is not connected, the pulled-up TX pin reads HIGH, so this returns false.
+    //!       If the unit is not connected directly, the pulled-up TX pin reads HIGH, so this returns false.
+    //!       Via PbHub the pull-up is not applied, so the value is undefined when the unit is not connected.
     inline bool isDetected() const
     {
         return !empty() ? latest().detected : false;

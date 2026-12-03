@@ -18,9 +18,9 @@ namespace {
 // Reverse the lowest `bits` bits of `v`. Used to match IRremoteESP8266's raw
 // convention where the wire is transmitted LSB-first but the stored "raw"
 // value is bit-reversed (i.e. first-sent bit ends up in the highest bit).
-uint64_t reverse_bit_low(uint64_t v, uint8_t bits)
+uint64_t reverse_bit_low(uint64_t v, const uint8_t bits)
 {
-    uint64_t r = 0;
+    uint64_t r{};
     for (uint8_t i = 0; i < bits; ++i) {
         r = (r << 1) | (v & 1);
         v >>= 1;

@@ -28,7 +28,7 @@ struct Data {
     static constexpr uint8_t TAMB_SHOCK_FLAG{0x01};  //!< Ambient temperature shock flag (bit in raw[12])
 
     /*!
-      Raw data
+      @brief Raw data
       |From|To|Description|
       |---|---|---|
       |0|1|TOBJECT|
@@ -64,8 +64,9 @@ struct Data {
     //! @return Temperature in degrees Celsius, or NaN if sensitivity is 0
     inline float ambientTemperature() const
     {
-        // It is possible without sensitivity, but the absence of sensitivity is an error
-        return sensitivity ? ambient() / 100.f /* Fixed value */ : std::numeric_limits<float>::quiet_NaN();
+        // Zero sensitivity means the data is invalid, so return NaN like the other temperatures
+        return sensitivity ? ambient() / 100.f /* 100 LSB/degC (datasheet TAMBIENT_L/H) */
+                           : std::numeric_limits<float>::quiet_NaN();
     }
     //! @brief TOBJ_COMP raw value (Disabled if wide mode)
     //! @return Raw TOBJ_COMP value

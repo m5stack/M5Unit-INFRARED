@@ -71,7 +71,7 @@ public:
 
     ///@name Settings for begin
     ///@{
-    //! @brief Gets the configuration
+    //! @brief Get the configuration
     //! @return Current configuration
     inline config_t config() const
     {
@@ -107,14 +107,16 @@ public:
     {
         return !empty() ? latest().detected : false;
     }
-    //! @brief Detection started on the last update
-    //! @return True if the state changed from not detected to detected on the last update
+    //! @brief Detection started
+    //! @return True only on the update() call that read a sample which changed the state from not detected to
+    //! detected (cleared on every update() call)
     inline bool wasDetected() const
     {
         return _was_detected;
     }
-    //! @brief Detection ended on the last update
-    //! @return True if the state changed from detected to not detected on the last update
+    //! @brief Detection ended
+    //! @return True only on the update() call that read a sample which changed the state from detected to not
+    //! detected (cleared on every update() call)
     inline bool wasReleased() const
     {
         return _was_released;

@@ -23,6 +23,15 @@ const types::attr_t UnitReflectiveIR::attr{attribute::AccessGPIO};
 
 bool UnitReflectiveIR::begin()
 {
+    // begin() may be called again (e.g. after config()): stop the running measurement and drop the samples of
+    // the previous begin
+    if (inPeriodic() && !stop_periodic_measurement()) {
+        M5_LIB_LOGE("Failed to stop periodic measurement");
+        return false;
+    }
+    _data->clear();
+    _updated = false;
+
     auto ssize{stored_size()};
     assert(ssize && "stored_size must be greater than zero");
     if (ssize != _data->capacity()) {

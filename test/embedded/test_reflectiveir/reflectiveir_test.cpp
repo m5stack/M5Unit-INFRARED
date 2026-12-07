@@ -75,39 +75,89 @@ TEST_F(TestReflectiveIR, ConfigRoundTrip)
     EXPECT_EQ(out.interval_ms, 123U);
 }
 
-TEST_F(TestReflectiveIR, BeginAppliesNonDefaultConfig)
+// begin() applies every field of config_t: check it with the default and with non-default values
+struct BeginConfigParams {
+    bool start_periodic;
+    uint32_t interval_ms;
+};
+
+class TestReflectiveIRBeginConfig : public GPIOComponentTestBase<UnitReflectiveIR>,
+                                    public ::testing::WithParamInterface<BeginConfigParams> {
+protected:
+    virtual UnitReflectiveIR* get_instance() override
+    {
+        auto ptr = new m5::unit::UnitReflectiveIR();
+        if (ptr) {
+            auto cfg           = ptr->config();
+            cfg.start_periodic = GetParam().start_periodic;
+            cfg.interval_ms    = GetParam().interval_ms;
+            ptr->config(cfg);
+        }
+        return ptr;
+    }
+};
+
+INSTANTIATE_TEST_SUITE_P(ConfigValues, TestReflectiveIRBeginConfig,
+                         ::testing::Values(BeginConfigParams{UnitReflectiveIR::config_t{}.start_periodic,
+                                                             UnitReflectiveIR::config_t{}.interval_ms},
+                                           BeginConfigParams{true, 30}, BeginConfigParams{false, 50}));
+
+TEST_P(TestReflectiveIRBeginConfig, BeginAppliesConfig)
 {
     SCOPED_TRACE(ustr);
-    EXPECT_TRUE(unit->stopPeriodicMeasurement());
+    const auto& p = GetParam();
 
-    auto cfg           = unit->config();
-    cfg.start_periodic = false;
-    cfg.interval_ms    = 123;
-    unit->config(cfg);
-    EXPECT_TRUE(unit->begin());
+    EXPECT_EQ(unit->inPeriodic(), p.start_periodic);
+    if (p.start_periodic) {
+        EXPECT_EQ(unit->interval(), p.interval_ms);
 
-    EXPECT_FALSE(unit->inPeriodic());
+        auto result = collect_periodic_measurements(unit.get(), 3);
+        EXPECT_FALSE(result.timed_out);
+        EXPECT_EQ(result.update_count, 3U);
+        EXPECT_GE(result.median(), lower_bound(result.expected_interval));
+        EXPECT_LE(result.median(), upper_bound(result.expected_interval));
+        EXPECT_TRUE(unit->stopPeriodicMeasurement());
+    }
 }
 
-TEST_F(TestReflectiveIR, BeginAppliesNonDefaultPeriodicConfig)
+TEST_F(TestReflectiveIR, BeginAgain)
 {
     SCOPED_TRACE(ustr);
+
+    // begin() again while running (e.g. after config()) restarts with the new settings and drops the old samples
+    // (the fixture has already started periodic measurement, and starting twice fails)
     EXPECT_TRUE(unit->stopPeriodicMeasurement());
+    EXPECT_TRUE(unit->startPeriodicMeasurement(30));
+    auto r = collect_periodic_measurements(unit.get(), 2);
+    EXPECT_FALSE(r.timed_out);
+    EXPECT_FALSE(unit->empty());
 
     auto cfg           = unit->config();
     cfg.start_periodic = true;
-    cfg.interval_ms    = 30;  // non-default, short for quick verification
+    cfg.interval_ms    = 50;
     unit->config(cfg);
     EXPECT_TRUE(unit->begin());
-
     EXPECT_TRUE(unit->inPeriodic());
-    EXPECT_EQ(unit->interval(), 30U);
+    EXPECT_EQ(unit->interval(), 50U);
+    EXPECT_TRUE(unit->empty());
+    EXPECT_FALSE(unit->updated());
 
-    auto result = collect_periodic_measurements(unit.get(), 3);
-    EXPECT_FALSE(result.timed_out);
-    EXPECT_EQ(result.update_count, 3U);
-    EXPECT_GE(result.median(), lower_bound(result.expected_interval));
-    EXPECT_LE(result.median(), upper_bound(result.expected_interval));
+    // begin() while running without start_periodic stops it
+    r = collect_periodic_measurements(unit.get(), 2);
+    EXPECT_FALSE(r.timed_out);
+    cfg.start_periodic = false;
+    unit->config(cfg);
+    EXPECT_TRUE(unit->begin());
+    EXPECT_FALSE(unit->inPeriodic());
+    EXPECT_TRUE(unit->empty());
+
+    // The samples are dropped also when begin() is called after stopping
+    EXPECT_TRUE(unit->startPeriodicMeasurement(30));
+    r = collect_periodic_measurements(unit.get(), 2);
+    EXPECT_FALSE(r.timed_out);
+    EXPECT_TRUE(unit->stopPeriodicMeasurement());
+    EXPECT_TRUE(unit->begin());
+    EXPECT_TRUE(unit->empty());
 }
 
 TEST_F(TestReflectiveIR, Periodic)

@@ -44,6 +44,24 @@ TEST_F(TestITR9606, Config)
     EXPECT_EQ(cfg2.interval, 100U);
 }
 
+// begin() applies the config (interval) set beforehand
+TEST_F(TestITR9606, BeginAppliesConfig)
+{
+    const auto original_cfg = unit->config();
+    EXPECT_NE(unit->interval(), 100U);
+
+    auto cfg     = original_cfg;
+    cfg.interval = 100;  // non-default (default: 50)
+    unit->config(cfg);
+    EXPECT_TRUE(unit->begin());
+    EXPECT_EQ(unit->interval(), 100U);
+
+    // Restore
+    unit->config(original_cfg);
+    EXPECT_TRUE(unit->begin());
+    EXPECT_EQ(unit->interval(), original_cfg.interval);
+}
+
 // Detection reading
 TEST_F(TestITR9606, ReadDetection)
 {

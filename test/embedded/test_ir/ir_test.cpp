@@ -270,7 +270,7 @@ TEST_F(TestSircCodec, DecodeRejectsGarbage)
     EXPECT_FALSE(codec12.decode(garbage, 20, result));
 }
 
-// decode() synchronises the internal `_variant` to the detected one so that
+// decode() synchronizes the internal `_variant` to the detected one so that
 // a subsequent encode() on the same codec instance emits the matching width.
 // This matters when AutoDetectCodec's internal SircCodec receives e.g. SIRC20
 // and the user then wants to echo the command back.
@@ -775,6 +775,27 @@ TEST_F(TestAutoDetect, DetectsMitsubishi)
     EXPECT_EQ(result.command, 0xE240U);
 }
 
+// The frame settings used by UnitIR::send() follow the last detected protocol
+TEST_F(TestAutoDetect, ForwardsFrameSettingsOfDetectedProtocol)
+{
+    // Startup: NEC (single frame, no gap)
+    EXPECT_EQ(codec.minFrames(), nec.minFrames());
+    EXPECT_EQ(codec.frameGapUs(), nec.frameGapUs());
+
+    DecodeResult result{};
+    auto sirc_items = sirc12.encode(0x01, 0x15, false);
+    EXPECT_TRUE(codec.decode(sirc_items.data(), sirc_items.size(), result));
+    EXPECT_EQ(codec.minFrames(), sirc12.minFrames());
+    EXPECT_EQ(codec.frameGapUs(), sirc12.frameGapUs());
+    EXPECT_FLOAT_EQ(codec.carrierDuty(), sirc12.carrierDuty());
+    EXPECT_EQ(codec.carrierFrequencyHz(), sirc12.carrierFrequencyHz());
+
+    auto mitsubishi_items = mitsubishi.encode(0, 0xE240, false);
+    EXPECT_TRUE(codec.decode(mitsubishi_items.data(), mitsubishi_items.size(), result));
+    EXPECT_EQ(codec.minFrames(), mitsubishi.minFrames());
+    EXPECT_EQ(codec.frameGapUs(), mitsubishi.frameGapUs());
+}
+
 TEST_F(TestAutoDetect, NECRepeat)
 {
     auto items = nec.encodeRepeat();
@@ -883,6 +904,33 @@ TEST(TestUnitIRMove, SetOwnDefaultCodecStaysMoveSafe)
     EXPECT_EQ(&dst.codec(), &dst.defaultCodec());
 }
 
+// The built-in auto-detect codec must refer to its own protocol codecs after a move
+TEST(TestUnitIRMove, MoveKeepsOwnLastCodec)
+{
+    std::unique_ptr<UnitIR> src(new UnitIR());
+    UnitIR dst(std::move(*src));
+    EXPECT_EQ(dst.defaultCodec().lastCodec(), &dst.defaultCodec().nec());
+    src.reset();
+    EXPECT_EQ(dst.codec().carrierFrequencyHz(), 38000U);
+    EXPECT_FALSE(dst.codec().encode(0x04, 0x08, false).empty());
+}
+
+TEST(TestUnitIRMove, MoveKeepsDetectedProtocol)
+{
+    SircCodec sirc12{SircCodec::Variant::SIRC12};
+    auto items = sirc12.encode(0x01, 0x15, false);
+
+    std::unique_ptr<UnitIR> src(new UnitIR());
+    DecodeResult result{};
+    EXPECT_TRUE(src->defaultCodec().decode(items.data(), items.size(), result));
+
+    UnitIR dst;
+    dst = std::move(*src);
+    EXPECT_EQ(dst.defaultCodec().lastCodec(), &dst.defaultCodec().sirc());
+    src.reset();
+    EXPECT_EQ(dst.codec().minFrames(), sirc12.minFrames());
+}
+
 TEST(TestUnitIRMove, MoveKeepsExternalCodec)
 {
     NecCodec nec;
@@ -896,6 +944,61 @@ TEST(TestUnitIRMove, MoveKeepsExternalCodec)
 
     dst.resetCodec();
     EXPECT_EQ(&dst.codec(), &dst.defaultCodec());
+}
+
+// Self-move assignment must leave the unit usable with its own built-in codec
+TEST(TestUnitIRMove, SelfMoveAssignStaysUsable)
+{
+    UnitIR unit;
+    UnitIR& alias = unit;  // Indirection avoids -Wself-move
+    unit          = std::move(alias);
+
+    EXPECT_EQ(&unit.codec(), &unit.defaultCodec());
+    EXPECT_EQ(unit.defaultCodec().lastCodec(), &unit.defaultCodec().nec());
+    EXPECT_EQ(unit.codec().carrierFrequencyHz(), 38000U);
+    EXPECT_FALSE(unit.codec().encode(0x04, 0x08, false).empty());
+}
+
+// config_t set before a move is kept by the moved-to unit
+TEST(TestUnitIRMove, MoveKeepsConfig)
+{
+    UnitIR::config_t cfg{};
+    cfg.tick_ns             = 500;
+    cfg.rx_ring_buffer_size = 2048;
+    cfg.rx_idle_threshold   = 15000;
+    cfg.rx_filter_threshold = 100;
+    cfg.rx_min_item_count   = 4;
+    cfg.rx_invert_level     = false;
+    cfg.rx_pull             = gpio::RxPull::Up;
+
+    auto check = [&cfg](const UnitIR& u) {
+        const auto c = u.config();
+        EXPECT_EQ(c.tick_ns, cfg.tick_ns);
+        EXPECT_EQ(c.rx_ring_buffer_size, cfg.rx_ring_buffer_size);
+        EXPECT_EQ(c.rx_idle_threshold, cfg.rx_idle_threshold);
+        EXPECT_EQ(c.rx_filter_threshold, cfg.rx_filter_threshold);
+        EXPECT_EQ(c.rx_min_item_count, cfg.rx_min_item_count);
+        EXPECT_EQ(c.rx_invert_level, cfg.rx_invert_level);
+        EXPECT_EQ(c.rx_pull, cfg.rx_pull);
+    };
+
+    // Move construct
+    {
+        std::unique_ptr<UnitIR> src(new UnitIR());
+        src->config(cfg);
+        UnitIR dst(std::move(*src));
+        src.reset();
+        check(dst);
+    }
+    // Move assign
+    {
+        std::unique_ptr<UnitIR> src(new UnitIR());
+        src->config(cfg);
+        UnitIR dst;
+        dst = std::move(*src);
+        src.reset();
+        check(dst);
+    }
 }
 
 // ============================================================
@@ -979,41 +1082,5 @@ TEST_F(TestUnitIR, Update)
     unit->update(true);
     // No signal expected, should remain empty
     EXPECT_TRUE(unit->empty());
-}
-
-// Optional self-loopback test (disabled by default).
-// To enable, rename to `SelfLoopback` and ensure the IR LED is aimed at the
-// VS1838B (e.g. Unit IR module powered on both TX and RX pins, or an external
-// loopback mirror). GoogleTest recognises the `DISABLED_` prefix and skips it
-// during normal runs; execute with `--gtest_also_run_disabled_tests` when
-// hardware is configured.
-TEST_F(TestUnitIR, DISABLED_SelfLoopback)
-{
-    if (!unit->hasTX() || !unit->hasRX()) {
-        GTEST_SKIP() << "Loopback requires both TX and RX configured";
-    }
-    NecCodec nec;
-    unit->setCodec(nec);
-    unit->flush();
-
-    const uint16_t address = 0x04;
-    const uint16_t command = 0x42;
-    EXPECT_TRUE(unit->send(address, command, 1));
-
-    // Poll for up to ~300 ms for the receiver to capture the frame
-    bool received = false;
-    for (int i = 0; i < 60 && !received; ++i) {
-        m5::utility::delay(5);
-        unit->update();
-        received = !unit->empty();
-    }
-
-    EXPECT_TRUE(received);
-    if (received) {
-        const auto& r = unit->latest();
-        EXPECT_EQ(r.protocol, CodecType::NEC);
-        EXPECT_EQ(r.address, address);
-        EXPECT_EQ(r.command, command);
-    }
 }
 #endif

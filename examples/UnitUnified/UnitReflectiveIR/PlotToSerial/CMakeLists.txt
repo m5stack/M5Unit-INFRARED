@@ -1,4 +1,4 @@
-# ESP-IDF project for the UnitPIR ViaPbHub example (M5Unit-INFRARED).
+# ESP-IDF project for the UnitReflectiveIR PlotToSerial example (M5Unit-INFRARED).
 # Build: idf.py set-target <esp32|esp32s3|...> && idf.py build
 cmake_minimum_required(VERSION 3.16.0)
 # Shared ESP-IDF defaults for all UnitUnified examples (CPU / tick / stack / core / flash / PSRAM).
@@ -9,4 +9,4 @@ include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 # fallback and also covers M5GFX/M5Unified. NOTE: if NDEBUG is defined (assertions disabled),
 # M5Utility logs are forced OFF regardless of these.
 idf_build_set_property(COMPILE_OPTIONS "-DM5_LOG_LEVEL=3" "-DCORE_DEBUG_LEVEL=3" APPEND)
-project(unitpir-viapbhub)
+project(unitreflectiveir-plottoserial)

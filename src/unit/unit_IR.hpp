@@ -74,6 +74,7 @@ namespace unit {
   | Atom VoiceS3R   | 47      | -       |
   | M5Capsule       | 4       | -       |
   | NanoC6          | 3       | -       |
+  | NanoH2          | 3       | -       |
   | NessoN1         | 9       | -       |
   | Cardputer       | 44      | -       |
   | Cardputer ADV   | 44      | -       |
@@ -89,7 +90,7 @@ public:
     struct config_t {
         //! RMT tick resolution in nanoseconds (default: 1000 = 1us)
         uint32_t tick_ns{1000};
-        //! RX ring buffer size in bytes
+        //! RX ring buffer size in bytes (max 65530; larger values make begin() fail)
         uint16_t rx_ring_buffer_size{1024};
         //! RX idle threshold in ticks (signal gap indicating end of frame)
         //! @note Default 20000us is sufficient for all standard IR protocols.
@@ -239,7 +240,7 @@ public:
     }
     /*!
       @brief Get latest received result
-      @return Reference to the most recent DecodeResult (valid until next update).
+      @return Reference to the most recent DecodeResult (kept until the next received frame or flush()).
               protocol is CodecType::Unknown if the frame could not be decoded
      */
     const ir::DecodeResult& latest() const

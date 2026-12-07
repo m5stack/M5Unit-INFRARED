@@ -44,6 +44,24 @@ TEST_F(TestAS312, Config)
     EXPECT_EQ(cfg2.interval, 200U);
 }
 
+// begin() applies the config (interval) set beforehand
+TEST_F(TestAS312, BeginAppliesConfig)
+{
+    const auto original_cfg = unit->config();
+    EXPECT_NE(unit->interval(), 200U);
+
+    auto cfg     = original_cfg;
+    cfg.interval = 200;  // non-default (default: 500)
+    unit->config(cfg);
+    EXPECT_TRUE(unit->begin());
+    EXPECT_EQ(unit->interval(), 200U);
+
+    // Restore
+    unit->config(original_cfg);
+    EXPECT_TRUE(unit->begin());
+    EXPECT_EQ(unit->interval(), original_cfg.interval);
+}
+
 // Detection reading
 TEST_F(TestAS312, ReadDetection)
 {

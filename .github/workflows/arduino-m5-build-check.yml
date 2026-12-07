@@ -65,12 +65,14 @@ jobs:
           - UnitTmosPIR
           - UnitPIR
           - UnitOP
+          - UnitReflectiveIR
           - UnitIR
 
         exclude:
           - { sketch: SendIR, unit: UnitTmosPIR }
           - { sketch: SendIR, unit: UnitPIR }
           - { sketch: SendIR, unit: UnitOP }
+          - { sketch: SendIR, unit: UnitReflectiveIR }
 
         board:
           # Reduced from 22 to 8 boards: one per compile config (chip arch) plus boards whose FQBN
@@ -90,7 +92,7 @@ jobs:
 #          - m5stack_dinmeter  # ESP32-S3: represented by m5stack_cores3
 #          - m5stack_fire  # ESP32: represented by m5stack_core
           - m5stack_nano_c6
-#          - m5stack_nano_h2
+          - m5stack_nano_h2
 #          - m5stack_paper  # ESP32: represented by m5stack_core
           - m5stack_papers3
 #          - m5stack_poe_cam
@@ -107,12 +109,13 @@ jobs:
           - m5stack_tab5
 #          - m5stack_timer_cam
 #          - m5stack_tough
+          - m5stack_toughc5  # ESP32-C5 (only m5stack:esp32 carries this FQBN)
 #          - m5stack_unit_c6l
 #          - m5stack_unit_cam
 #          - m5stack_unit_cams3
 
         platform-version:
-          - 3.3.9
+          - 3.3.10
 
         platform:
           - m5stack
@@ -126,57 +129,56 @@ jobs:
             unit: UnitTmosPIR
             board: m5stack_core
             platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
-            platform-version: 3.3.9
+            platform-version: 3.3.10
             platform: m5stack
             archi: esp32
 
           # HatPIR (Hat-compatible boards)
-          - sketch: PlotToSerial
-            unit: HatPIR
-            board: m5stack_stickc_plus
-            platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
-            platform-version: 3.3.9
-            platform: m5stack
-            archi: esp32
+#          - sketch: PlotToSerial  # ESP32: represented by m5stack_stickc_plus2
+#            unit: HatPIR
+#            board: m5stack_stickc_plus
+#            platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
+#            platform-version: 3.3.10
+#            platform: m5stack
+#            archi: esp32
           - sketch: PlotToSerial
             unit: HatPIR
             board: m5stack_stickc_plus2
             platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
-            platform-version: 3.3.9
+            platform-version: 3.3.10
             platform: m5stack
             archi: esp32
           - sketch: PlotToSerial
             unit: HatPIR
             board: m5stack_sticks3
             platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
-            platform-version: 3.3.9
+            platform-version: 3.3.10
             platform: m5stack
             archi: esp32
-          - sketch: PlotToSerial
-            unit: HatPIR
-            board: m5stack_coreink
-            platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
-            platform-version: 3.3.9
-            platform: m5stack
-            archi: esp32
+#          - sketch: PlotToSerial  # ESP32: represented by m5stack_stickc_plus2
+#            unit: HatPIR
+#            board: m5stack_coreink
+#            platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
+#            platform-version: 3.3.10
+#            platform: m5stack
+#            archi: esp32
           - sketch: PlotToSerial
             unit: HatPIR
             board: arduino_nesso_n1
             platform-url: https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json
-            platform-version: 3.3.9
+            platform-version: 3.3.10
             platform: m5stack
             archi: esp32
 
           # Built-in IR (StickS3 only)
-          - { sketch: PlotToSerial, unit: BuiltinIR, board: m5stack_sticks3, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }
-          - { sketch: SendIR, unit: BuiltinIR, board: m5stack_sticks3, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }
+          - { sketch: PlotToSerial, unit: BuiltinIR, board: m5stack_sticks3, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.10, platform: m5stack, archi: esp32 }
+          - { sketch: SendIR, unit: BuiltinIR, board: m5stack_sticks3, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.10, platform: m5stack, archi: esp32 }
 
-          # ViaPbHub (Core only)
-          - { sketch: ViaPbHub, unit: UnitPIR, board: m5stack_core, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }
-          - { sketch: ViaPbHub, unit: UnitOP, board: m5stack_core, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }
+          # ViaPbHub (UnitPIR / UnitOP / UnitReflectiveIR on one PbHub, Core only)
+          - { sketch: ViaPbHub, unit: "", board: m5stack_core, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.10, platform: m5stack, archi: esp32 }
 
           # ViaPaHub (Core only)
-          - { sketch: ViaPaHub, unit: UnitTmosPIR, board: m5stack_core, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.9, platform: m5stack, archi: esp32 }
+          - { sketch: ViaPaHub, unit: UnitTmosPIR, board: m5stack_core, platform-url: "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json", platform-version: 3.3.10, platform: m5stack, archi: esp32 }
 
     steps:
       - name: Checkout

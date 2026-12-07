@@ -26,10 +26,10 @@ namespace {
 auto& lcd = M5.Display;
 m5::unit::UnitUnified Units;
 #if defined(USING_UNIT_PIR)
-#pragma message "Using UnitPIR (U004)"
+#pragma message("Using UnitPIR (U004)")
 m5::unit::UnitPIR unit;
 #elif defined(USING_HAT_PIR)
-#pragma message "Using HatPIR (U054)"
+#pragma message("Using HatPIR (U054)")
 m5::unit::HatPIR unit;
 #else
 #error Please choose unit!

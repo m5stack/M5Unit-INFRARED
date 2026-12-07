@@ -6,9 +6,8 @@
 /*!
   @file m5_unit_unified_infrared_wiring.hpp
   @brief Opt-in, header-only board-aware connection helpers specific to M5Unit-INFRARED
-  @details Mirrors the M5UnitUnified core wiring helper (`m5::unit::wiring`) but holds connections
-           that are product-specific to this library and therefore do NOT belong in the generic,
-           survey-derived core tables:
+  @details Product-specific connection helpers that complement the M5UnitUnified core wiring helper
+           (`m5::unit::wiring`):
            - HatPIR (U054): single DOUT input pin, whose GPIO differs from the generic Hat header
            - Built-in IR (board IR LED / receiver): per-board TX/RX GPIO and StickS3 power setup
   @note Include this LAST (it self-includes the core wiring helper, which detects M5Unified via

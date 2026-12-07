@@ -44,7 +44,7 @@ concurrency:
 
 jobs:
   build:
-    name: ${{ matrix.unit }}:${{ matrix.example }}@${{ matrix.board }}:${{ matrix.framework }}:${{ matrix.espressif32 }}
+    name: ${{ matrix.unit != '' && format('{0}:', matrix.unit) || '' }}${{ matrix.example }}@${{ matrix.board }}:${{ matrix.framework }}:${{ matrix.espressif32 }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
 
@@ -61,12 +61,14 @@ jobs:
           - UnitTmosPIR
           - UnitPIR
           - UnitOP
+          - UnitReflectiveIR
           - UnitIR
 
         exclude:
           - { example: SendIR, unit: UnitTmosPIR }
           - { example: SendIR, unit: UnitPIR }
           - { example: SendIR, unit: UnitOP }
+          - { example: SendIR, unit: UnitReflectiveIR }
 
         # Reduced from 19 to 5 boards: one per distinct compile config (toolchain x chip arch).
         # The other boards differ only in variant headers and select their wiring at runtime
@@ -97,6 +99,8 @@ jobs:
           - NanoH2
           # pioarduino x ESP32-P4
           - Tab5
+          # pioarduino x ESP32-C5
+          - ToughC5
 
         framework:
           - Arduino
@@ -118,15 +122,20 @@ jobs:
           - { example: Builtin_SendIR, unit: "", board: NanoC6, framework: Arduino, espressif32: latest }
 
           # HatPIR (USING_HAT_PIR example branch, addHatPIR): one board per platform
-          - { example: PlotToSerial, unit: HatPIR, board: StickCPlus, framework: Arduino, espressif32: latest }
-          #- { example: PlotToSerial, unit: HatPIR, board: StickCPlus2, framework: Arduino, espressif32: latest }  # espressif32: represented by StickCPlus
-          #- { example: PlotToSerial, unit: HatPIR, board: StickS3, framework: Arduino, espressif32: latest }      # espressif32: represented by StickCPlus
-          #- { example: PlotToSerial, unit: HatPIR, board: CoreInk, framework: Arduino, espressif32: latest }      # espressif32: represented by StickCPlus
+          #- { example: PlotToSerial, unit: HatPIR, board: StickCPlus, framework: Arduino, espressif32: latest }  # ESP32: represented by StickCPlus2
+          - { example: PlotToSerial, unit: HatPIR, board: StickCPlus2, framework: Arduino, espressif32: latest }
+          - { example: PlotToSerial, unit: HatPIR, board: StickS3, framework: Arduino, espressif32: latest }
+          #- { example: PlotToSerial, unit: HatPIR, board: CoreInk, framework: Arduino, espressif32: latest }     # ESP32: represented by StickCPlus2
           - { example: PlotToSerial, unit: HatPIR, board: NessoN1, framework: Arduino, espressif32: latest }
 
-          # ViaPbHub (Core only)
-          - { example: ViaPbHub, unit: UnitPIR, board: Core, framework: Arduino, espressif32: latest }
-          - { example: ViaPbHub, unit: UnitOP, board: Core, framework: Arduino, espressif32: latest }
+          # ViaPbHub (UnitPIR / UnitOP / UnitReflectiveIR on one PbHub, Core only)
+          - { example: ViaPbHub, unit: "", board: Core, framework: Arduino, espressif32: latest }
+          #- { example: ViaPbHub, unit: "", board: CoreS3, framework: Arduino, espressif32: latest }  # Hub sources per chip are built by the M5Unit-HUB CI
+          #- { example: ViaPbHub, unit: "", board: NanoC6, framework: Arduino, espressif32: latest }  # Hub sources per chip are built by the M5Unit-HUB CI
+          #- { example: ViaPbHub, unit: "", board: NanoH2, framework: Arduino, espressif32: latest }  # Hub sources per chip are built by the M5Unit-HUB CI
+          #- { example: ViaPbHub, unit: "", board: Tab5, framework: Arduino, espressif32: latest }    # Hub sources per chip are built by the M5Unit-HUB CI
+          #- { example: ViaPbHub, unit: "", board: NessoN1, framework: Arduino, espressif32: latest } # Hub sources per chip are built by the M5Unit-HUB CI
+          #- { example: ViaPbHub, unit: "", board: ToughC5, framework: Arduino, espressif32: latest } # Hub sources per chip are built by the M5Unit-HUB CI
 
           # ViaPaHub (Core only)
           - { example: ViaPaHub, unit: UnitTmosPIR, board: Core, framework: Arduino, espressif32: latest }

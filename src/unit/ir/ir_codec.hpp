@@ -39,14 +39,15 @@ enum class CodecType : uint8_t {
 /*!
   @struct DecodeResult
   @brief Result of decoding a received IR frame
+  @details bits per protocol: NEC 32 (0 for a repeat code), SIRC 12/15/20, RC5 14, RC6 21, Panasonic 48, Mitsubishi 16
  */
 struct DecodeResult {
     CodecType protocol{CodecType::Unknown};  //!< Detected protocol
     uint16_t address{};                      //!< Device address
     uint16_t command{};                      //!< Command code
     uint64_t raw{};                          //!< Raw encoded value (protocol-specific, up to 64 bits)
-    uint8_t bits{};                          //!< Total bit count (NEC=32, SIRC=12/15/20, RC5=14, RC6=21)
-    bool repeat{};                           //!< True if repeat frame (NEC repeat code / re-sent frame)
+    uint8_t bits{};                          //!< Total bit count (per protocol, see details)
+    bool repeat{};                           //!< True for an NEC repeat code (always false for other protocols)
     bool toggle{};                           //!< Toggle bit (RC5/RC6 only)
 };
 

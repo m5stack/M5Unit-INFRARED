@@ -10,10 +10,12 @@
 #ifndef M5_UNIT_INFRARED_UNIT_STHS34PF80_HPP
 #define M5_UNIT_INFRARED_UNIT_STHS34PF80_HPP
 
+#include <limits>  // NaN
+
 #include <M5UnitComponent.hpp>
 #include <m5_utility/container/circular_buffer.hpp>
-#include <limits>  // NaN
-#include <array>
+
+#include "unit_STHS34PF80_data.hpp"
 
 namespace m5 {
 namespace unit {
@@ -93,93 +95,6 @@ enum class ODR : uint8_t {
     Rate30,     //!< Every 33.33 ms
 };
 
-/*!
-  @struct Data
-  @brief Measurement data group
- */
-struct Data {
-    static constexpr uint8_t PRES_FLAG{0x04};        //!< Presence detection flag (bit in raw[12])
-    static constexpr uint8_t MOT_FLAG{0x02};         //!< Motion detection flag (bit in raw[12])
-    static constexpr uint8_t TAMB_SHOCK_FLAG{0x01};  //!< Ambient temperature shock flag (bit in raw[12])
-
-    /*!
-      Raw data
-      |From|To|Description|
-      |---|---|---|
-      |0|1|TOBJECT|
-      |2|3|TAMBIENT|
-      |4|5|TOBJ_COMP (Disabled if wide mode)|
-      |6|7|TPRESENCE|
-      |8|9|TMOTION|
-      |10|11|TAMB_SHOCK|
-      |12|12|Detection flags|
-    */
-    std::array<uint8_t, 13> raw{};
-    uint16_t sensitivity{};  //!< Sensitivity value (NOT RAW)
-
-    //! @brief TOBJECT raw value
-    inline int16_t object() const
-    {
-        return static_cast<int16_t>((raw[1] << 8) | raw[0]);
-    }
-    //! @brief Object temperature (degrees Celsius)
-    inline float objectTemperature() const
-    {
-        return sensitivity ? object() / static_cast<float>(sensitivity) : std::numeric_limits<float>::quiet_NaN();
-    }
-    //! @brief TAMBIENT raw value
-    inline int16_t ambient() const
-    {
-        return static_cast<int16_t>((raw[3] << 8) | raw[2]);
-    }
-    //! @brief Ambient temperature (degrees Celsius)
-    inline float ambientTemperature() const
-    {
-        // It is possible without sensitivity, but the absence of sensitivity is an error
-        return sensitivity ? ambient() / 100.f /* Fixed value */ : std::numeric_limits<float>::quiet_NaN();
-    }
-    //! @brief TOBJ_COMP raw value (Disabled if wide mode)
-    inline int16_t compensated_object() const
-    {
-        return static_cast<int16_t>((raw[5] << 8) | raw[4]);
-    }
-    //! @brief Compensated object temperature (degrees Celsius)
-    inline float compensatedObjectTemperature() const
-    {
-        return sensitivity ? compensated_object() / static_cast<float>(sensitivity)
-                           : std::numeric_limits<float>::quiet_NaN();
-    }
-    //! @brief TPRESENCE raw value
-    inline int16_t presence() const
-    {
-        return static_cast<int16_t>((raw[7] << 8) | raw[6]);
-    }
-    //! @brief TMOTION raw value
-    inline int16_t motion() const
-    {
-        return static_cast<int16_t>((raw[9] << 8) | raw[8]);
-    }
-    //! @brief TAMB_SHOCK raw value
-    inline int16_t ambient_shock() const
-    {
-        return static_cast<int16_t>((raw[11] << 8) | raw[10]);
-    }
-    //! @brief Presence detection flag
-    inline bool isPresence() const
-    {
-        return raw[12] & PRES_FLAG;
-    }
-    //! @brief Motion detection flag
-    inline bool isMotion() const
-    {
-        return raw[12] & MOT_FLAG;
-    }
-    //! @brief Ambient shock detection flag
-    inline bool isAmbientShock() const
-    {
-        return raw[12] & TAMB_SHOCK_FLAG;
-    }
-};
 }  // namespace sths34pf80
 
 /*!
@@ -274,61 +189,73 @@ public:
     ///@name Measurement data by periodic
     ///@{
     //! @brief Oldest TOBJECT
+    //! @return Oldest raw TOBJECT value, or 0 if no data
     inline int16_t object() const
     {
         return !empty() ? oldest().object() : 0;
     }
     //! @brief Oldest object temperature
+    //! @return Oldest object temperature in degrees Celsius, or NaN if no data
     inline float objectTemperature() const
     {
         return !empty() ? oldest().objectTemperature() : std::numeric_limits<float>::quiet_NaN();
     }
     //! @brief Oldest TAMBIENT
+    //! @return Oldest raw TAMBIENT value, or 0 if no data
     inline int16_t ambient() const
     {
         return !empty() ? oldest().ambient() : 0;
     }
     //! @brief Oldest ambient temperature
+    //! @return Oldest ambient temperature in degrees Celsius, or NaN if no data
     inline float ambientTemperature() const
     {
         return !empty() ? oldest().ambientTemperature() : std::numeric_limits<float>::quiet_NaN();
     }
     //! @brief Oldest TOBJ_COMP
+    //! @return Oldest raw TOBJ_COMP value, or 0 if no data
     inline int16_t compensated_object() const
     {
         return !empty() ? oldest().compensated_object() : 0;
     }
     //! @brief Oldest compensated object temperature
+    //! @return Oldest compensated object temperature in degrees Celsius, or NaN if no data
     inline float compensatedObjectTemperature() const
     {
         return !empty() ? oldest().compensatedObjectTemperature() : std::numeric_limits<float>::quiet_NaN();
     }
     //! @brief Oldest TPRESENCE
+    //! @return Oldest raw TPRESENCE value, or 0 if no data
     inline int16_t presence() const
     {
         return !empty() ? oldest().presence() : 0;
     }
     //! @brief Oldest TMOTION
+    //! @return Oldest raw TMOTION value, or 0 if no data
     inline int16_t motion() const
     {
         return !empty() ? oldest().motion() : 0;
     }
     //! @brief Oldest TAMB_SHOCK
+    //! @return Oldest raw TAMB_SHOCK value, or 0 if no data
     inline int16_t ambient_shock() const
     {
         return !empty() ? oldest().ambient_shock() : 0;
     }
     //! @brief Oldest presence detection
+    //! @return True if presence is detected in the oldest data, false if no data
     inline bool isPresence() const
     {
         return !empty() ? oldest().isPresence() : false;
     }
     //! @brief Oldest motion detection
+    //! @return True if motion is detected in the oldest data, false if no data
     inline bool isMotion() const
     {
         return !empty() ? oldest().isMotion() : false;
     }
     //! @brief Oldest ambient shock detection
+    //! @return True if ambient shock is detected in the oldest data, false if no data
     inline bool isAmbientShock() const
     {
         return !empty() ? oldest().isAmbientShock() : false;
@@ -340,7 +267,7 @@ public:
     /*!
       @brief Start periodic measurement
       @param mode Gain mode
-      @param odr Object data rate
+      @param odr Output data rate
       @param comp_type Enables the embedded linear algorithm if true (Valid only in default gain mode)
       @param abs Selects the absolute value in the presence detection algorithm if true
       @return True if successful
@@ -478,7 +405,7 @@ public:
       @param[out] lpf_m For motion detection
       @param[out] lpf_p For presence detection
       @param[out] lpf_a_t For ambient temperature shock detection
-      @return True if successful
+      @return True if successful. False if the read fails or a field holds the reserved value 0b111
      */
     bool readLowPassFilter(sths34pf80::LowPassFilter& lpf_p_m, sths34pf80::LowPassFilter& lpf_m,
                            sths34pf80::LowPassFilter& lpf_p, sths34pf80::LowPassFilter& lpf_a_t);
@@ -488,7 +415,7 @@ public:
       @param lpf_m For motion detection
       @param lpf_p For presence detection
       @param lpf_a_t For ambient temperature shock detection
-      @return True if successful
+      @return True if successful. False if any value is not a LowPassFilter enumerator
       @warning The value of ODR/n for lpf_p_m must be greater than the value of ODR/n for lpf_m and lpf_p
       @warning During periodic detection runs, an error is returned
     */
@@ -592,6 +519,8 @@ public:
 
     //! @brief Software reset
     //! @return True if successful
+    //! @note Stops periodic measurement (or powers down the ODR) before resetting,
+    //! then resets the algorithm and reloads the sensitivity
     bool softReset();
 
 protected:

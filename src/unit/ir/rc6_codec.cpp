@@ -24,11 +24,9 @@ item_container_type Rc6Codec::encode(uint16_t address, uint16_t command, bool re
     // Leader (non-Manchester): 6t mark + 2t space
     items.push_back(makeItem(LEADER_MARK, LEADER_SPACE));
 
-    // Build the entire 21-bit Manchester frame as a single raw sequence so the
-    // odd-trailing terminator from each section does not appear mid-frame (which
-    // would cut RMT TX short). Using separate encodeManchester() calls per
-    // section caused this: Addr / Cmd values with an odd merged-segment count
-    // injected (dur1=0) terminator items into the middle of the transmission.
+    // Build the entire 21-bit Manchester frame as a single raw sequence. Encoding each section
+    // separately would insert a (dur1=0) terminator item mid-frame whenever a section ends on an
+    // odd merged-segment count, and that terminator cuts RMT TX short.
     //
     // Frame layout (MSB first): SB(1) + Mode(3) + Trailer(1) + Addr(8) + Cmd(8)
     // Trailer bit (index 4) uses 2t-wide half-bits; all other bits use 1t.

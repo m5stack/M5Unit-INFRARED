@@ -34,8 +34,8 @@ namespace ir {
   5. Mitsubishi  — no leader, short 300us bit mark
   6. RC5         — no leader, ~889us Manchester half-bit
 
-  For encode(), delegates to the codec matching the last successfully decoded protocol,
-  defaulting to NEC.
+  For encode() and the transmit settings (carrier frequency / duty, frames per keypress, inter-frame gap),
+  delegates to the codec matching the last successfully decoded protocol, defaulting to NEC.
  */
 class AutoDetectCodec : public IRCodec {
 public:
@@ -53,7 +53,7 @@ public:
      */
     item_container_type encode(uint16_t address, uint16_t command, bool repeat) override
     {
-        return _last_codec->encode(address, command, repeat);
+        return last_codec().encode(address, command, repeat);
     }
 
     /*!
@@ -71,37 +71,70 @@ public:
      */
     uint32_t carrierFrequencyHz() const override
     {
-        return _last_codec->carrierFrequencyHz();
+        return last_codec().carrierFrequencyHz();
+    }
+
+    /*!
+      @brief Carrier duty cycle of the last detected protocol
+      @return Duty cycle (0.0 - 1.0)
+     */
+    float carrierDuty() const override
+    {
+        return last_codec().carrierDuty();
+    }
+
+    /*!
+      @brief Number of frames per keypress for the last detected protocol
+      @return Frame count (e.g. Sony SIRC = 3, Mitsubishi = 2, NEC = 1)
+     */
+    uint8_t minFrames() const override
+    {
+        return last_codec().minFrames();
+    }
+
+    /*!
+      @brief Inter-frame gap of the last detected protocol
+      @return Gap in microseconds (0 for single-frame protocols)
+     */
+    uint16_t frameGapUs() const override
+    {
+        return last_codec().frameGapUs();
     }
 
     ///@name Access individual codecs
     ///@{
     //! @brief Get NEC codec instance
+    //! @return Reference to the built-in NEC codec
     NecCodec& nec()
     {
         return _nec;
     }
     //! @brief Get Sony SIRC codec instance
+    //! @return Reference to the built-in Sony SIRC codec
     SircCodec& sirc()
     {
         return _sirc;
     }
     //! @brief Get Philips RC5 codec instance
+    //! @return Reference to the built-in Philips RC5 codec
     Rc5Codec& rc5()
     {
         return _rc5;
     }
     //! @brief Get Philips RC6 codec instance
+    //! @return Reference to the built-in Philips RC6 codec
     Rc6Codec& rc6()
     {
         return _rc6;
     }
     //! @brief Get Panasonic / Kaseikyo codec instance
+    //! @return Reference to the built-in Panasonic / Kaseikyo codec
     PanasonicCodec& panasonic()
     {
         return _panasonic;
     }
     //! @brief Get Mitsubishi codec instance
+    //! @return Reference to the built-in Mitsubishi codec
     MitsubishiCodec& mitsubishi()
     {
         return _mitsubishi;
@@ -110,21 +143,25 @@ public:
 
     /*!
       @brief Get the codec that last successfully decoded
-      @return Pointer to the active codec (NecCodec on startup)
+      @return Pointer to the active codec, never null (NecCodec on startup)
      */
     IRCodec* lastCodec()
     {
-        return _last_codec;
+        return &last_codec();
     }
 
 private:
+    IRCodec& last_codec();
+    const IRCodec& last_codec() const;
+
     NecCodec _nec{};
     SircCodec _sirc{};
     Rc5Codec _rc5{};
     Rc6Codec _rc6{};
     PanasonicCodec _panasonic{};
     MitsubishiCodec _mitsubishi{};
-    IRCodec* _last_codec{&_nec};
+    // Protocol type instead of a pointer, so the defaulted copy / move keep referring to this object's codecs
+    CodecType _last_type{CodecType::NEC};
 };
 
 }  // namespace ir

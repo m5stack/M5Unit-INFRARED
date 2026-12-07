@@ -78,8 +78,13 @@ To use a board's built-in IR transmitter/receiver instead, define `USING_BUILTIN
 (either uncomment in the source or pass `-DUSING_BUILTIN_IR` as a compile option).
 
 ```cpp
-// Uncomment to use a board's built-in IR instead of Unit IR (U002)
+// *************************************************************
+// Uncomment to use the board's built-in IR instead of Unit IR (U002)
+// *************************************************************
+#if !defined(USING_BUILTIN_IR)
+// For built-in IR of the board (StickS3 / AtomS3 / NanoC6 ...)
 // #define USING_BUILTIN_IR
+#endif
 ```
 
 Supported boards for built-in IR:
@@ -112,7 +117,6 @@ idf.py build flash monitor
 ```
 
 The other examples (UnitTmosPIR PlotToSerial / SimpleDisplay / ViaPaHub, UnitOP PlotToSerial, UnitReflectiveIR PlotToSerial, ViaPbHub) have no variant; run `idf.py set-target <chip>` and `idf.py build flash monitor` directly.
-
 
 ## Support via [PaHub](https://docs.m5stack.com/en/unit/Unit-PaHub%20v2.1)
 

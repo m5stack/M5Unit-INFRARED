@@ -8,9 +8,9 @@
   @brief IR remote control unit for M5UnitUnified
 */
 #include "unit_IR.hpp"
-#include <M5Utility.hpp>
 #include <cstdint>
 #include <cstring>
+#include <M5Utility.hpp>
 #include <esp_heap_caps.h>
 
 #if !defined(M5_UNIT_UNIFIED_HAS_RMT) || M5_UNIT_UNIFIED_HAS_RMT

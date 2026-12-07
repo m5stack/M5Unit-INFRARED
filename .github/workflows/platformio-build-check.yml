@@ -134,6 +134,8 @@ jobs:
           #- { example: ViaPbHub, unit: "", board: NanoC6, framework: Arduino, espressif32: latest }  # Hub sources per chip are built by the M5Unit-HUB CI
           #- { example: ViaPbHub, unit: "", board: NanoH2, framework: Arduino, espressif32: latest }  # Hub sources per chip are built by the M5Unit-HUB CI
           #- { example: ViaPbHub, unit: "", board: Tab5, framework: Arduino, espressif32: latest }    # Hub sources per chip are built by the M5Unit-HUB CI
+          #- { example: ViaPbHub, unit: "", board: NessoN1, framework: Arduino, espressif32: latest } # Hub sources per chip are built by the M5Unit-HUB CI
+          #- { example: ViaPbHub, unit: "", board: ToughC5, framework: Arduino, espressif32: latest } # Hub sources per chip are built by the M5Unit-HUB CI
 
           # ViaPaHub (Core only)
           - { example: ViaPaHub, unit: UnitTmosPIR, board: Core, framework: Arduino, espressif32: latest }

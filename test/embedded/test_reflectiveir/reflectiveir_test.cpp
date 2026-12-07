@@ -18,10 +18,14 @@ using namespace m5::unit;
 using namespace m5::unit::reflective_ir;
 
 namespace {
-// Generous tolerance for ADC sampling jitter on ESP32-class targets.
+// Generous tolerance for the measured update interval (scheduling jitter).
 constexpr uint32_t INTERVAL_MARGIN_MS{10U};
 // 12-bit ADC full scale
 constexpr uint16_t ADC_MAX{4095U};
+// Target conditions for EdgeFlagsSurviveDiscardWithTarget
+constexpr uint32_t TARGET_WAIT_MS{10000U};
+constexpr uint32_t TARGET_DISTANCE_CM_MIN{1U};
+constexpr uint32_t TARGET_DISTANCE_CM_MAX{3U};
 
 uint32_t lower_bound(const uint32_t expected)
 {
@@ -228,16 +232,17 @@ TEST_F(TestReflectiveIR, EdgeFlagsSurviveDiscardWithTarget)
 {
     SCOPED_TRACE(ustr);
 
-    constexpr uint32_t TARGET_WAIT_MS{10000};
     const auto start_at = m5::utility::millis();
-    M5_LOGI("Hold an object 1-3 cm in front of the sensor");
+    M5_LOGI("Hold an object %u-%u cm in front of the sensor", static_cast<unsigned>(TARGET_DISTANCE_CM_MIN),
+            static_cast<unsigned>(TARGET_DISTANCE_CM_MAX));
     while (!unit->isDetected() && !m5::utility::hasElapsed(start_at, TARGET_WAIT_MS)) {
         unit->update(true);
         m5::utility::delay(50);
     }
     if (!unit->isDetected()) {
-        ADD_FAILURE() << "No target? Hold an object 1-3 cm in front of the sensor (the red LED on the unit lights) "
-                         "within 10 s";
+        ADD_FAILURE() << "No target? Hold an object " << TARGET_DISTANCE_CM_MIN << "-" << TARGET_DISTANCE_CM_MAX
+                      << " cm in front of the sensor (the red LED on the unit lights) within "
+                      << (TARGET_WAIT_MS / 1000U) << " s";
         return;
     }
 

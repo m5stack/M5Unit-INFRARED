@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">M5Unit-INFRARED<span id="projectnumber">&#160;0.3.1 git rev:7fce349</span>
+   <div id="projectname">M5Unit-INFRARED<span id="projectnumber">&#160;0.4.0 git rev:2be8177</span>
    </div>
   </td>
  </tr>
@@ -111,7 +111,7 @@ $(function(){initNavTree('structm5_1_1unit_1_1ir_1_1_decode_result.html',''); in
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:ad2f8177d655284e4a8bb6bfb589260a0" id="r_ad2f8177d655284e4a8bb6bfb589260a0"><td class="memItemLeft" align="right" valign="top"><a id="ad2f8177d655284e4a8bb6bfb589260a0" name="ad2f8177d655284e4a8bb6bfb589260a0"></a>
-<a class="el" href="ir__codec_8hpp.html#abad07de0674f26a553411c1a09073655">CodecType</a>&#160;</td><td class="memItemRight" valign="bottom"><b>protocol</b> {<a class="el" href="ir__codec_8hpp.html#abad07de0674f26a553411c1a09073655a88183b946cc5f0e8c96b2e66e1c74a7e">CodecType::Unknown</a>}</td></tr>
+<a class="el" href="namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655">CodecType</a>&#160;</td><td class="memItemRight" valign="bottom"><b>protocol</b> {<a class="el" href="namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655a88183b946cc5f0e8c96b2e66e1c74a7e">CodecType::Unknown</a>}</td></tr>
 <tr class="memdesc:ad2f8177d655284e4a8bb6bfb589260a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detected protocol. <br /></td></tr>
 <tr class="separator:ad2f8177d655284e4a8bb6bfb589260a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad02132fdbd6e996969039a28615417c9" id="r_ad02132fdbd6e996969039a28615417c9"><td class="memItemLeft" align="right" valign="top"><a id="ad02132fdbd6e996969039a28615417c9" name="ad02132fdbd6e996969039a28615417c9"></a>
@@ -128,11 +128,11 @@ uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>raw</b> {}</td></
 <tr class="separator:a8919057bd1a7bd3a7776544d3c26b07e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8f73c9b102457c48e23ebf5bf9ae23d4" id="r_a8f73c9b102457c48e23ebf5bf9ae23d4"><td class="memItemLeft" align="right" valign="top"><a id="a8f73c9b102457c48e23ebf5bf9ae23d4" name="a8f73c9b102457c48e23ebf5bf9ae23d4"></a>
 uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>bits</b> {}</td></tr>
-<tr class="memdesc:a8f73c9b102457c48e23ebf5bf9ae23d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total bit count (NEC=32, SIRC=12/15/20, RC5=14, RC6=21) <br /></td></tr>
+<tr class="memdesc:a8f73c9b102457c48e23ebf5bf9ae23d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total bit count (per protocol, see details) <br /></td></tr>
 <tr class="separator:a8f73c9b102457c48e23ebf5bf9ae23d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adf3e890284c7c414ce57f3384afbd668" id="r_adf3e890284c7c414ce57f3384afbd668"><td class="memItemLeft" align="right" valign="top"><a id="adf3e890284c7c414ce57f3384afbd668" name="adf3e890284c7c414ce57f3384afbd668"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>repeat</b> {}</td></tr>
-<tr class="memdesc:adf3e890284c7c414ce57f3384afbd668"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if repeat frame (NEC repeat code / re-sent frame) <br /></td></tr>
+<tr class="memdesc:adf3e890284c7c414ce57f3384afbd668"><td class="mdescLeft">&#160;</td><td class="mdescRight">True for an NEC repeat code (always false for other protocols) <br /></td></tr>
 <tr class="separator:adf3e890284c7c414ce57f3384afbd668"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad455095fef89a24ec1d687fcff7b676e" id="r_ad455095fef89a24ec1d687fcff7b676e"><td class="memItemLeft" align="right" valign="top"><a id="ad455095fef89a24ec1d687fcff7b676e" name="ad455095fef89a24ec1d687fcff7b676e"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>toggle</b> {}</td></tr>
@@ -141,12 +141,13 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>toggle</b> {}</td></t
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Result of decoding a received IR frame. </p>
+<p>bits per protocol: NEC 32 (0 for a repeat code), SIRC 12/15/20, RC5 14, RC6 21, Panasonic 48, Mitsubishi 16 </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a class="el" href="namespacem5.html">m5</a></li><li class="navelem"><b>unit</b></li><li class="navelem"><b>ir</b></li><li class="navelem"><a class="el" href="structm5_1_1unit_1_1ir_1_1_decode_result.html">DecodeResult</a></li>
+    <li class="navelem"><a class="el" href="namespacem5.html">m5</a></li><li class="navelem"><b>unit</b></li><li class="navelem"><a class="el" href="namespacem5_1_1unit_1_1ir.html">ir</a></li><li class="navelem"><a class="el" href="structm5_1_1unit_1_1ir_1_1_decode_result.html">DecodeResult</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.11.0 </li>
   </ul>
 </div>

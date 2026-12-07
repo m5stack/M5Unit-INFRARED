@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['tamb_5fshock_5fflag_0',['TAMB_SHOCK_FLAG',['../structm5_1_1unit_1_1sths34pf80_1_1_data.html#a2a2d4f238d21f03d3188e28cc1a145cf',1,'m5::unit::sths34pf80::Data']]],
-  ['tick_5fns_1',['tick_ns',['../structm5_1_1unit_1_1_unit_i_r_1_1config__t.html#a0840fac64f49475290a6750b25098f8e',1,'m5::unit::UnitIR::config_t']]],
-  ['toggle_2',['toggle',['../structm5_1_1unit_1_1ir_1_1_decode_result.html#ad455095fef89a24ec1d687fcff7b676e',1,'m5::unit::ir::DecodeResult']]]
+  ['sensitivity_0',['sensitivity',['../structm5_1_1unit_1_1sths34pf80_1_1_data.html#ad037733d26886b5f855694488d23fe17',1,'m5::unit::sths34pf80::Data']]],
+  ['start_5fperiodic_1',['start_periodic',['../structm5_1_1unit_1_1_unit_reflective_i_r_1_1config__t.html#a4f27280102c79cac1c3ac274ff46445b',1,'m5::unit::UnitReflectiveIR::config_t::start_periodic'],['../structm5_1_1unit_1_1_unit_s_t_h_s34_p_f80_1_1config__t.html#ab4e82c01279bd275dcedadfc5ec7dada',1,'m5::unit::UnitSTHS34PF80::config_t::start_periodic']]]
 ];

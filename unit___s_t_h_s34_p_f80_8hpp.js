@@ -1,6 +1,5 @@
 var unit___s_t_h_s34_p_f80_8hpp =
 [
-    [ "m5::unit::sths34pf80::Data", "structm5_1_1unit_1_1sths34pf80_1_1_data.html", "structm5_1_1unit_1_1sths34pf80_1_1_data" ],
     [ "m5::unit::UnitSTHS34PF80", "classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html", "classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80" ],
     [ "m5::unit::UnitSTHS34PF80::config_t", "structm5_1_1unit_1_1_unit_s_t_h_s34_p_f80_1_1config__t.html", "structm5_1_1unit_1_1_unit_s_t_h_s34_p_f80_1_1config__t" ],
     [ "AmbientTemperatureAverage", "unit___s_t_h_s34_p_f80_8hpp.html#a86770e9beb1329de3c44d14e874f72cc", [

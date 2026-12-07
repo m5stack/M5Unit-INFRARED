@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">M5Unit-INFRARED<span id="projectnumber">&#160;0.3.1 git rev:7fce349</span>
+   <div id="projectname">M5Unit-INFRARED<span id="projectnumber">&#160;0.4.0 git rev:2be8177</span>
    </div>
   </td>
  </tr>
@@ -114,10 +114,16 @@ Namespaces</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacem5.html">m5</a></td></tr>
 <tr class="memdesc:namespacem5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Top level namespace of M5Stack. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacem5_1_1unit_1_1infrared.html">m5::unit::infrared</a></td></tr>
+<tr class="memdesc:namespacem5_1_1unit_1_1infrared"><td class="mdescLeft">&#160;</td><td class="mdescRight">For M5Unit-INFRARED specific helpers. <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacem5_1_1unit_1_1infrared_1_1wiring.html">m5::unit::infrared::wiring</a></td></tr>
+<tr class="memdesc:namespacem5_1_1unit_1_1infrared_1_1wiring"><td class="mdescLeft">&#160;</td><td class="mdescRight">Board-aware connection helpers for HatPIR and built-in IR. <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Opt-in, header-only board-aware connection helpers specific to M5Unit-INFRARED. </p>
-<p>Mirrors the M5UnitUnified core wiring helper (<code>m5::unit::wiring</code>) but holds connections that are product-specific to this library and therefore do NOT belong in the generic, survey-derived core tables:</p><ul>
+<p>Product-specific connection helpers that complement the M5UnitUnified core wiring helper (<code>m5::unit::wiring</code>):</p><ul>
 <li>HatPIR (U054): single DOUT input pin, whose GPIO differs from the generic Hat header</li>
 <li>Built-in IR (board IR LED / receiver): per-board TX/RX GPIO and StickS3 power setup <dl class="section note"><dt>Note</dt><dd>Include this LAST (it self-includes the core wiring helper, which detects M5Unified via <code>__M5UNIFIED_HPP__</code>). Example/test must <code>#include &lt;M5Unified.h&gt;</code> before this header. </dd></dl>
 </li>

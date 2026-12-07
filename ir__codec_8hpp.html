@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">M5Unit-INFRARED<span id="projectnumber">&#160;0.3.1 git rev:7fce349</span>
+   <div id="projectname">M5Unit-INFRARED<span id="projectnumber">&#160;0.4.0 git rev:2be8177</span>
    </div>
   </td>
  </tr>
@@ -127,6 +127,9 @@ Namespaces</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacem5.html">m5</a></td></tr>
 <tr class="memdesc:namespacem5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Top level namespace of M5Stack. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacem5_1_1unit_1_1ir.html">m5::unit::ir</a></td></tr>
+<tr class="memdesc:namespacem5_1_1unit_1_1ir"><td class="mdescLeft">&#160;</td><td class="mdescRight">For <a class="el" href="classm5_1_1unit_1_1_unit_i_r.html" title="IR remote control transceiver unit.">UnitIR</a> (IR protocol codecs and decode results) <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -137,72 +140,26 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>m5::unit::ir::item_c
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:abad07de0674f26a553411c1a09073655" id="r_abad07de0674f26a553411c1a09073655"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abad07de0674f26a553411c1a09073655">m5::unit::ir::CodecType</a> : uint8_t { <br />
-&#160;&#160;<a class="el" href="#abad07de0674f26a553411c1a09073655a7e70c0503999340437163065dbd1b1b7">NEC</a> = 0
-, <a class="el" href="#abad07de0674f26a553411c1a09073655a1139998ae422a39ffe83b8cab67c81eb">SIRC</a>
-, <a class="el" href="#abad07de0674f26a553411c1a09073655a62135cae3acb71b8358a1c7068ec3541">RC5</a>
-, <a class="el" href="#abad07de0674f26a553411c1a09073655adf77e51faa9b15deb6b9e7f6141e0fd4">RC6</a>
+<tr class="memitem:abad07de0674f26a553411c1a09073655" id="r_abad07de0674f26a553411c1a09073655"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655">m5::unit::ir::CodecType</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655a7e70c0503999340437163065dbd1b1b7">m5::unit::ir::NEC</a> = 0
+, <a class="el" href="namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655a1139998ae422a39ffe83b8cab67c81eb">m5::unit::ir::SIRC</a>
+, <a class="el" href="namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655a62135cae3acb71b8358a1c7068ec3541">m5::unit::ir::RC5</a>
+, <a class="el" href="namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655adf77e51faa9b15deb6b9e7f6141e0fd4">m5::unit::ir::RC6</a>
 , <br />
-&#160;&#160;<a class="el" href="#abad07de0674f26a553411c1a09073655a4db2eb60906233021c65b511fe814034">Panasonic</a>
-, <a class="el" href="#abad07de0674f26a553411c1a09073655a2fab5d8de22382790ca8eeb34d389b73">Mitsubishi</a>
-, <a class="el" href="#abad07de0674f26a553411c1a09073655a65e65c8ab0d8609ce12fc68a03cb8e00">Raw</a>
-, <a class="el" href="#abad07de0674f26a553411c1a09073655a88183b946cc5f0e8c96b2e66e1c74a7e">Unknown</a> = 254
+&#160;&#160;<a class="el" href="namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655a4db2eb60906233021c65b511fe814034">m5::unit::ir::Panasonic</a>
+, <a class="el" href="namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655a2fab5d8de22382790ca8eeb34d389b73">m5::unit::ir::Mitsubishi</a>
+, <a class="el" href="namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655a65e65c8ab0d8609ce12fc68a03cb8e00">m5::unit::ir::Raw</a>
+, <a class="el" href="namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655a88183b946cc5f0e8c96b2e66e1c74a7e">m5::unit::ir::Unknown</a> = 254
 , <br />
-&#160;&#160;<a class="el" href="#abad07de0674f26a553411c1a09073655a90589c47f06eb971d548591f23c285af">Custom</a> = 255
+&#160;&#160;<a class="el" href="namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655a90589c47f06eb971d548591f23c285af">m5::unit::ir::Custom</a> = 255
 <br />
  }</td></tr>
-<tr class="memdesc:abad07de0674f26a553411c1a09073655"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifies the IR protocol codec implementation.  <a href="#abad07de0674f26a553411c1a09073655">More...</a><br /></td></tr>
+<tr class="memdesc:abad07de0674f26a553411c1a09073655"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifies the IR protocol codec implementation.  <a href="namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655">More...</a><br /></td></tr>
 <tr class="separator:abad07de0674f26a553411c1a09073655"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>IR protocol codec base class and types. </p>
-</div><h2 class="groupheader">Enumeration Type Documentation</h2>
-<a id="abad07de0674f26a553411c1a09073655" name="abad07de0674f26a553411c1a09073655"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abad07de0674f26a553411c1a09073655">&#9670;&#160;</a></span>CodecType</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">enum class <a class="el" href="#abad07de0674f26a553411c1a09073655">m5::unit::ir::CodecType</a> : uint8_t</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Identifies the IR protocol codec implementation. </p>
-<dl class="section note"><dt>Note</dt><dd>Values 7..253 are reserved for built-in protocols. Use Custom (255) for user-defined protocols. </dd></dl>
-<table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="abad07de0674f26a553411c1a09073655a7e70c0503999340437163065dbd1b1b7" name="abad07de0674f26a553411c1a09073655a7e70c0503999340437163065dbd1b1b7"></a>NEC&#160;</td><td class="fielddoc"><p>NEC / Extended NEC. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="abad07de0674f26a553411c1a09073655a1139998ae422a39ffe83b8cab67c81eb" name="abad07de0674f26a553411c1a09073655a1139998ae422a39ffe83b8cab67c81eb"></a>SIRC&#160;</td><td class="fielddoc"><p>Sony SIRC (12/15/20-bit) </p>
-</td></tr>
-<tr><td class="fieldname"><a id="abad07de0674f26a553411c1a09073655a62135cae3acb71b8358a1c7068ec3541" name="abad07de0674f26a553411c1a09073655a62135cae3acb71b8358a1c7068ec3541"></a>RC5&#160;</td><td class="fielddoc"><p>Philips RC5 / RC5X. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="abad07de0674f26a553411c1a09073655adf77e51faa9b15deb6b9e7f6141e0fd4" name="abad07de0674f26a553411c1a09073655adf77e51faa9b15deb6b9e7f6141e0fd4"></a>RC6&#160;</td><td class="fielddoc"><p>Philips RC6 Mode 0. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="abad07de0674f26a553411c1a09073655a4db2eb60906233021c65b511fe814034" name="abad07de0674f26a553411c1a09073655a4db2eb60906233021c65b511fe814034"></a>Panasonic&#160;</td><td class="fielddoc"><p>Panasonic / Kaseikyo (48-bit, customer code + data) </p>
-</td></tr>
-<tr><td class="fieldname"><a id="abad07de0674f26a553411c1a09073655a2fab5d8de22382790ca8eeb34d389b73" name="abad07de0674f26a553411c1a09073655a2fab5d8de22382790ca8eeb34d389b73"></a>Mitsubishi&#160;</td><td class="fielddoc"><p>Mitsubishi (16-bit, no leader, sent twice) </p>
-</td></tr>
-<tr><td class="fieldname"><a id="abad07de0674f26a553411c1a09073655a65e65c8ab0d8609ce12fc68a03cb8e00" name="abad07de0674f26a553411c1a09073655a65e65c8ab0d8609ce12fc68a03cb8e00"></a>Raw&#160;</td><td class="fielddoc"><p>Raw mark/space (no protocol) </p>
-</td></tr>
-<tr><td class="fieldname"><a id="abad07de0674f26a553411c1a09073655a88183b946cc5f0e8c96b2e66e1c74a7e" name="abad07de0674f26a553411c1a09073655a88183b946cc5f0e8c96b2e66e1c74a7e"></a>Unknown&#160;</td><td class="fielddoc"><p>Unknown protocol. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="abad07de0674f26a553411c1a09073655a90589c47f06eb971d548591f23c285af" name="abad07de0674f26a553411c1a09073655a90589c47f06eb971d548591f23c285af"></a>Custom&#160;</td><td class="fielddoc"><p>User-defined custom protocol. </p>
-</td></tr>
-</table>
-
-</div>
-</div>
-</div><!-- contents -->
+</div></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

@@ -14,13 +14,14 @@ var searchData=
   ['readdetection_11',['readDetection',['../classm5_1_1unit_1_1_unit_a_s312.html#a896503d79723e3c45f896c02250c4817',1,'m5::unit::UnitAS312::readDetection()'],['../classm5_1_1unit_1_1_unit_i_t_r9606.html#a2043de3b6ca2c1ddf7bd97ad8692c89e',1,'m5::unit::UnitITR9606::readDetection()']]],
   ['readgainmode_12',['readGainMode',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#ae9bd32f4e4b40a34167225ff95c36478',1,'m5::unit::UnitSTHS34PF80']]],
   ['readlowpassfilter_13',['readLowPassFilter',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a5b794273db28d39438faa4d5c41ea5df',1,'m5::unit::UnitSTHS34PF80']]],
-  ['readmotionhysteresis_14',['readMotionHysteresis',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#ae19e9502085648accba88316fff0608b',1,'m5::unit::UnitSTHS34PF80']]],
-  ['readmotionthreshold_15',['readMotionThreshold',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#acfcf387fa0e58be75ce7fc3f24356fab',1,'m5::unit::UnitSTHS34PF80']]],
-  ['readobjectdatarate_16',['readObjectDataRate',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a9b5340906abee0b408a924e7e2daf81e',1,'m5::unit::UnitSTHS34PF80']]],
-  ['readpresencehysteresis_17',['readPresenceHysteresis',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a189cad1c5408f1303e3bb743ab1bee1f',1,'m5::unit::UnitSTHS34PF80']]],
-  ['readpresencethreshold_18',['readPresenceThreshold',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a21b5d78c7f8fb7d513238cf7155ca794',1,'m5::unit::UnitSTHS34PF80']]],
-  ['readsensitivity_19',['readSensitivity',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#acf9943c6130a5d4390e510fe052cb266',1,'m5::unit::UnitSTHS34PF80']]],
-  ['readsensitivityraw_20',['readSensitivityRaw',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#af88e97a7fc080e03d9b5ca8fe512d26e',1,'m5::unit::UnitSTHS34PF80']]],
-  ['resetalgorithm_21',['resetAlgorithm',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a21c1dc8425a311241731164aa87eacda',1,'m5::unit::UnitSTHS34PF80']]],
-  ['resetcodec_22',['resetCodec',['../classm5_1_1unit_1_1_unit_i_r.html#a472841e495aadb0e8b4dc54439e80dc7',1,'m5::unit::UnitIR']]]
+  ['readmeasurement_14',['readMeasurement',['../classm5_1_1unit_1_1_unit_reflective_i_r.html#acf17173b6d2115868a6dd29a8b515619',1,'m5::unit::UnitReflectiveIR']]],
+  ['readmotionhysteresis_15',['readMotionHysteresis',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#ae19e9502085648accba88316fff0608b',1,'m5::unit::UnitSTHS34PF80']]],
+  ['readmotionthreshold_16',['readMotionThreshold',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#acfcf387fa0e58be75ce7fc3f24356fab',1,'m5::unit::UnitSTHS34PF80']]],
+  ['readobjectdatarate_17',['readObjectDataRate',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a9b5340906abee0b408a924e7e2daf81e',1,'m5::unit::UnitSTHS34PF80']]],
+  ['readpresencehysteresis_18',['readPresenceHysteresis',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a189cad1c5408f1303e3bb743ab1bee1f',1,'m5::unit::UnitSTHS34PF80']]],
+  ['readpresencethreshold_19',['readPresenceThreshold',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a21b5d78c7f8fb7d513238cf7155ca794',1,'m5::unit::UnitSTHS34PF80']]],
+  ['readsensitivity_20',['readSensitivity',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#acf9943c6130a5d4390e510fe052cb266',1,'m5::unit::UnitSTHS34PF80']]],
+  ['readsensitivityraw_21',['readSensitivityRaw',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#af88e97a7fc080e03d9b5ca8fe512d26e',1,'m5::unit::UnitSTHS34PF80']]],
+  ['resetalgorithm_22',['resetAlgorithm',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a21c1dc8425a311241731164aa87eacda',1,'m5::unit::UnitSTHS34PF80']]],
+  ['resetcodec_23',['resetCodec',['../classm5_1_1unit_1_1_unit_i_r.html#a472841e495aadb0e8b4dc54439e80dc7',1,'m5::unit::UnitIR']]]
 ];

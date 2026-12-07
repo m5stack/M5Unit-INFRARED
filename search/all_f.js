@@ -16,7 +16,7 @@ var searchData=
   ['setcodec_13',['setCodec',['../classm5_1_1unit_1_1_unit_i_r.html#ae8f84c16d56978ffc9fee7c83fae121e',1,'m5::unit::UnitIR']]],
   ['settoggle_14',['setToggle',['../classm5_1_1unit_1_1ir_1_1_rc5_codec.html#a94b92de169a7e95b5d9e0445deb45836',1,'m5::unit::ir::Rc5Codec::setToggle()'],['../classm5_1_1unit_1_1ir_1_1_rc6_codec.html#a5b7ad45723c26c20f56fafb564fb4a33',1,'m5::unit::ir::Rc6Codec::setToggle()']]],
   ['setvariant_15',['setVariant',['../classm5_1_1unit_1_1ir_1_1_sirc_codec.html#a0e717944c6b1d796a1e4fbc00ced8676',1,'m5::unit::ir::SircCodec']]],
-  ['sirc_16',['SIRC',['../ir__codec_8hpp.html#abad07de0674f26a553411c1a09073655a1139998ae422a39ffe83b8cab67c81eb',1,'m5::unit::ir']]],
+  ['sirc_16',['SIRC',['../namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655a1139998ae422a39ffe83b8cab67c81eb',1,'m5::unit::ir']]],
   ['sirc_17',['sirc',['../classm5_1_1unit_1_1ir_1_1_auto_detect_codec.html#aff4f1cbc591773e195f2502f245a4898',1,'m5::unit::ir::AutoDetectCodec']]],
   ['sirc12_18',['SIRC12',['../classm5_1_1unit_1_1ir_1_1_sirc_codec.html#aeaa7d5a3273baad1975d35743cf8584aaa14702960932ad2f5672fbc4ad8d5f2d',1,'m5::unit::ir::SircCodec']]],
   ['sirc15_19',['SIRC15',['../classm5_1_1unit_1_1ir_1_1_sirc_codec.html#aeaa7d5a3273baad1975d35743cf8584aa17dc54bfcf8580aea1563fc0bd63c81a',1,'m5::unit::ir::SircCodec']]],
@@ -25,8 +25,8 @@ var searchData=
   ['sirc_5fcodec_2ehpp_22',['sirc_codec.hpp',['../sirc__codec_8hpp.html',1,'']]],
   ['sirccodec_23',['SircCodec',['../classm5_1_1unit_1_1ir_1_1_sirc_codec.html',1,'m5::unit::ir::SircCodec'],['../classm5_1_1unit_1_1ir_1_1_sirc_codec.html#a8ca7f7071ab0d8396b81a10e1c8b529c',1,'m5::unit::ir::SircCodec::SircCodec()']]],
   ['softreset_24',['softReset',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a4280749cb390cc1a9ca240ae112d5ad2',1,'m5::unit::UnitSTHS34PF80']]],
-  ['start_5fperiodic_25',['start_periodic',['../structm5_1_1unit_1_1_unit_s_t_h_s34_p_f80_1_1config__t.html#ab4e82c01279bd275dcedadfc5ec7dada',1,'m5::unit::UnitSTHS34PF80::config_t']]],
-  ['startperiodicmeasurement_26',['startPeriodicMeasurement',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a0cc43f2e2c8acff1aedd86fd71cba5ec',1,'m5::unit::UnitSTHS34PF80']]],
+  ['start_5fperiodic_25',['start_periodic',['../structm5_1_1unit_1_1_unit_reflective_i_r_1_1config__t.html#a4f27280102c79cac1c3ac274ff46445b',1,'m5::unit::UnitReflectiveIR::config_t::start_periodic'],['../structm5_1_1unit_1_1_unit_s_t_h_s34_p_f80_1_1config__t.html#ab4e82c01279bd275dcedadfc5ec7dada',1,'m5::unit::UnitSTHS34PF80::config_t::start_periodic']]],
+  ['startperiodicmeasurement_26',['startPeriodicMeasurement',['../classm5_1_1unit_1_1_unit_reflective_i_r.html#ac6bb589539cd77dc246dad7f7ae9e708',1,'m5::unit::UnitReflectiveIR::startPeriodicMeasurement()'],['../classm5_1_1unit_1_1_unit_reflective_i_r.html#ab9851f6f75201d2249caf085dba76b89',1,'m5::unit::UnitReflectiveIR::startPeriodicMeasurement(const uint32_t interval_ms)'],['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a0cc43f2e2c8acff1aedd86fd71cba5ec',1,'m5::unit::UnitSTHS34PF80::startPeriodicMeasurement()']]],
   ['sths34pf80_27',['sths34pf80',['../namespacesths34pf80.html',1,'']]],
-  ['stopperiodicmeasurement_28',['stopPeriodicMeasurement',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a60c4cb5c2403745cc69e83044283150b',1,'m5::unit::UnitSTHS34PF80']]]
+  ['stopperiodicmeasurement_28',['stopPeriodicMeasurement',['../classm5_1_1unit_1_1_unit_reflective_i_r.html#a593622f5a47561e9cbf17af6a62fe775',1,'m5::unit::UnitReflectiveIR::stopPeriodicMeasurement()'],['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a60c4cb5c2403745cc69e83044283150b',1,'m5::unit::UnitSTHS34PF80::stopPeriodicMeasurement()']]]
 ];

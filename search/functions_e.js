@@ -9,6 +9,6 @@ var searchData=
   ['sirc_6',['sirc',['../classm5_1_1unit_1_1ir_1_1_auto_detect_codec.html#aff4f1cbc591773e195f2502f245a4898',1,'m5::unit::ir::AutoDetectCodec']]],
   ['sirccodec_7',['SircCodec',['../classm5_1_1unit_1_1ir_1_1_sirc_codec.html#a8ca7f7071ab0d8396b81a10e1c8b529c',1,'m5::unit::ir::SircCodec']]],
   ['softreset_8',['softReset',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a4280749cb390cc1a9ca240ae112d5ad2',1,'m5::unit::UnitSTHS34PF80']]],
-  ['startperiodicmeasurement_9',['startPeriodicMeasurement',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a0cc43f2e2c8acff1aedd86fd71cba5ec',1,'m5::unit::UnitSTHS34PF80']]],
-  ['stopperiodicmeasurement_10',['stopPeriodicMeasurement',['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a60c4cb5c2403745cc69e83044283150b',1,'m5::unit::UnitSTHS34PF80']]]
+  ['startperiodicmeasurement_9',['startPeriodicMeasurement',['../classm5_1_1unit_1_1_unit_reflective_i_r.html#ac6bb589539cd77dc246dad7f7ae9e708',1,'m5::unit::UnitReflectiveIR::startPeriodicMeasurement()'],['../classm5_1_1unit_1_1_unit_reflective_i_r.html#ab9851f6f75201d2249caf085dba76b89',1,'m5::unit::UnitReflectiveIR::startPeriodicMeasurement(const uint32_t interval_ms)'],['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a0cc43f2e2c8acff1aedd86fd71cba5ec',1,'m5::unit::UnitSTHS34PF80::startPeriodicMeasurement()']]],
+  ['stopperiodicmeasurement_10',['stopPeriodicMeasurement',['../classm5_1_1unit_1_1_unit_reflective_i_r.html#a593622f5a47561e9cbf17af6a62fe775',1,'m5::unit::UnitReflectiveIR::stopPeriodicMeasurement()'],['../classm5_1_1unit_1_1_unit_s_t_h_s34_p_f80.html#a60c4cb5c2403745cc69e83044283150b',1,'m5::unit::UnitSTHS34PF80::stopPeriodicMeasurement()']]]
 ];

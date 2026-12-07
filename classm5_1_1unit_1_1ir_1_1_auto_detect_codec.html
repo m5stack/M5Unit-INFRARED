@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">M5Unit-INFRARED<span id="projectnumber">&#160;0.3.1 git rev:7fce349</span>
+   <div id="projectname">M5Unit-INFRARED<span id="projectnumber">&#160;0.4.0 git rev:2be8177</span>
    </div>
   </td>
  </tr>
@@ -123,7 +123,7 @@ Public Member Functions</h2></td></tr>
 &#160;</td><td class="memItemRight" valign="bottom"><b>AutoDetectCodec</b> ()</td></tr>
 <tr class="memdesc:a21bdfa6431aad44a9c6e4ef6ab92a4e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor. <br /></td></tr>
 <tr class="separator:a21bdfa6431aad44a9c6e4ef6ab92a4e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a68019e339e0535dc3556ac0bf7fc7ac3" id="r_a68019e339e0535dc3556ac0bf7fc7ac3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="ir__codec_8hpp.html#a0456720f9eacc9a4157c19da0aaa6cb1">item_container_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68019e339e0535dc3556ac0bf7fc7ac3">encode</a> (uint16_t address, uint16_t command, bool repeat) override</td></tr>
+<tr class="memitem:a68019e339e0535dc3556ac0bf7fc7ac3" id="r_a68019e339e0535dc3556ac0bf7fc7ac3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacem5_1_1unit_1_1ir.html#a0456720f9eacc9a4157c19da0aaa6cb1">item_container_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68019e339e0535dc3556ac0bf7fc7ac3">encode</a> (uint16_t address, uint16_t command, bool repeat) override</td></tr>
 <tr class="memdesc:a68019e339e0535dc3556ac0bf7fc7ac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode using the last detected protocol's codec (default: NEC)  <br /></td></tr>
 <tr class="separator:a68019e339e0535dc3556ac0bf7fc7ac3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaab4f978fcddd80874fc4649df469941" id="r_aaab4f978fcddd80874fc4649df469941"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaab4f978fcddd80874fc4649df469941">decode</a> (const gpio::m5_rmt_item_t *items, uint32_t num, <a class="el" href="structm5_1_1unit_1_1ir_1_1_decode_result.html">DecodeResult</a> &amp;result) override</td></tr>
@@ -132,54 +132,48 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af0cea4dc19e5df366c8c08c943db1b26" id="r_af0cea4dc19e5df366c8c08c943db1b26"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af0cea4dc19e5df366c8c08c943db1b26">carrierFrequencyHz</a> () const override</td></tr>
 <tr class="memdesc:af0cea4dc19e5df366c8c08c943db1b26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carrier frequency of the last detected protocol.  <br /></td></tr>
 <tr class="separator:af0cea4dc19e5df366c8c08c943db1b26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb1e55775ece5f1b3ec3cf503bdff615" id="r_afb1e55775ece5f1b3ec3cf503bdff615"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb1e55775ece5f1b3ec3cf503bdff615">carrierDuty</a> () const override</td></tr>
+<tr class="memdesc:afb1e55775ece5f1b3ec3cf503bdff615"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carrier duty cycle of the last detected protocol.  <br /></td></tr>
+<tr class="separator:afb1e55775ece5f1b3ec3cf503bdff615"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f4a7378f9c2cbd9bc4c88a19987afc2" id="r_a3f4a7378f9c2cbd9bc4c88a19987afc2"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f4a7378f9c2cbd9bc4c88a19987afc2">minFrames</a> () const override</td></tr>
+<tr class="memdesc:a3f4a7378f9c2cbd9bc4c88a19987afc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of frames per keypress for the last detected protocol.  <br /></td></tr>
+<tr class="separator:a3f4a7378f9c2cbd9bc4c88a19987afc2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa46281dbf374c3d1b33fda4e92ad0197" id="r_aa46281dbf374c3d1b33fda4e92ad0197"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa46281dbf374c3d1b33fda4e92ad0197">frameGapUs</a> () const override</td></tr>
+<tr class="memdesc:aa46281dbf374c3d1b33fda4e92ad0197"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inter-frame gap of the last detected protocol.  <br /></td></tr>
+<tr class="separator:aa46281dbf374c3d1b33fda4e92ad0197"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ada3eae5c80df64b9b40746d5e12fe1f4" id="r_ada3eae5c80df64b9b40746d5e12fe1f4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classm5_1_1unit_1_1ir_1_1_i_r_codec.html">IRCodec</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada3eae5c80df64b9b40746d5e12fe1f4">lastCodec</a> ()</td></tr>
 <tr class="memdesc:ada3eae5c80df64b9b40746d5e12fe1f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the codec that last successfully decoded.  <br /></td></tr>
 <tr class="separator:ada3eae5c80df64b9b40746d5e12fe1f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr><td colspan="2"><div class="groupHeader">Access individual codecs</div></td></tr>
-<tr class="memitem:a368714756966fb597fc50cd14e505fc0" id="r_a368714756966fb597fc50cd14e505fc0"><td class="memItemLeft" align="right" valign="top"><a id="a368714756966fb597fc50cd14e505fc0" name="a368714756966fb597fc50cd14e505fc0"></a>
-<a class="el" href="classm5_1_1unit_1_1ir_1_1_nec_codec.html">NecCodec</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>nec</b> ()</td></tr>
-<tr class="memdesc:a368714756966fb597fc50cd14e505fc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get NEC codec instance. <br /></td></tr>
+<tr class="memitem:a368714756966fb597fc50cd14e505fc0" id="r_a368714756966fb597fc50cd14e505fc0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classm5_1_1unit_1_1ir_1_1_nec_codec.html">NecCodec</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a368714756966fb597fc50cd14e505fc0">nec</a> ()</td></tr>
+<tr class="memdesc:a368714756966fb597fc50cd14e505fc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get NEC codec instance.  <br /></td></tr>
 <tr class="separator:a368714756966fb597fc50cd14e505fc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aff4f1cbc591773e195f2502f245a4898" id="r_aff4f1cbc591773e195f2502f245a4898"><td class="memItemLeft" align="right" valign="top"><a id="aff4f1cbc591773e195f2502f245a4898" name="aff4f1cbc591773e195f2502f245a4898"></a>
-<a class="el" href="classm5_1_1unit_1_1ir_1_1_sirc_codec.html">SircCodec</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>sirc</b> ()</td></tr>
-<tr class="memdesc:aff4f1cbc591773e195f2502f245a4898"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get Sony SIRC codec instance. <br /></td></tr>
+<tr class="memitem:aff4f1cbc591773e195f2502f245a4898" id="r_aff4f1cbc591773e195f2502f245a4898"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classm5_1_1unit_1_1ir_1_1_sirc_codec.html">SircCodec</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff4f1cbc591773e195f2502f245a4898">sirc</a> ()</td></tr>
+<tr class="memdesc:aff4f1cbc591773e195f2502f245a4898"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get Sony SIRC codec instance.  <br /></td></tr>
 <tr class="separator:aff4f1cbc591773e195f2502f245a4898"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1174ed7c0d0740d892ffb672dbc86d85" id="r_a1174ed7c0d0740d892ffb672dbc86d85"><td class="memItemLeft" align="right" valign="top"><a id="a1174ed7c0d0740d892ffb672dbc86d85" name="a1174ed7c0d0740d892ffb672dbc86d85"></a>
-<a class="el" href="classm5_1_1unit_1_1ir_1_1_rc5_codec.html">Rc5Codec</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>rc5</b> ()</td></tr>
-<tr class="memdesc:a1174ed7c0d0740d892ffb672dbc86d85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get Philips RC5 codec instance. <br /></td></tr>
+<tr class="memitem:a1174ed7c0d0740d892ffb672dbc86d85" id="r_a1174ed7c0d0740d892ffb672dbc86d85"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classm5_1_1unit_1_1ir_1_1_rc5_codec.html">Rc5Codec</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1174ed7c0d0740d892ffb672dbc86d85">rc5</a> ()</td></tr>
+<tr class="memdesc:a1174ed7c0d0740d892ffb672dbc86d85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get Philips RC5 codec instance.  <br /></td></tr>
 <tr class="separator:a1174ed7c0d0740d892ffb672dbc86d85"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac8eed8e5ef8cc6009dd593b198954c87" id="r_ac8eed8e5ef8cc6009dd593b198954c87"><td class="memItemLeft" align="right" valign="top"><a id="ac8eed8e5ef8cc6009dd593b198954c87" name="ac8eed8e5ef8cc6009dd593b198954c87"></a>
-<a class="el" href="classm5_1_1unit_1_1ir_1_1_rc6_codec.html">Rc6Codec</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>rc6</b> ()</td></tr>
-<tr class="memdesc:ac8eed8e5ef8cc6009dd593b198954c87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get Philips RC6 codec instance. <br /></td></tr>
+<tr class="memitem:ac8eed8e5ef8cc6009dd593b198954c87" id="r_ac8eed8e5ef8cc6009dd593b198954c87"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classm5_1_1unit_1_1ir_1_1_rc6_codec.html">Rc6Codec</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8eed8e5ef8cc6009dd593b198954c87">rc6</a> ()</td></tr>
+<tr class="memdesc:ac8eed8e5ef8cc6009dd593b198954c87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get Philips RC6 codec instance.  <br /></td></tr>
 <tr class="separator:ac8eed8e5ef8cc6009dd593b198954c87"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a780ab4a2a7bcc019a13506a598bec6fb" id="r_a780ab4a2a7bcc019a13506a598bec6fb"><td class="memItemLeft" align="right" valign="top"><a id="a780ab4a2a7bcc019a13506a598bec6fb" name="a780ab4a2a7bcc019a13506a598bec6fb"></a>
-<a class="el" href="classm5_1_1unit_1_1ir_1_1_panasonic_codec.html">PanasonicCodec</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>panasonic</b> ()</td></tr>
-<tr class="memdesc:a780ab4a2a7bcc019a13506a598bec6fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get Panasonic / Kaseikyo codec instance. <br /></td></tr>
+<tr class="memitem:a780ab4a2a7bcc019a13506a598bec6fb" id="r_a780ab4a2a7bcc019a13506a598bec6fb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classm5_1_1unit_1_1ir_1_1_panasonic_codec.html">PanasonicCodec</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a780ab4a2a7bcc019a13506a598bec6fb">panasonic</a> ()</td></tr>
+<tr class="memdesc:a780ab4a2a7bcc019a13506a598bec6fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get Panasonic / Kaseikyo codec instance.  <br /></td></tr>
 <tr class="separator:a780ab4a2a7bcc019a13506a598bec6fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac5d1292a1150f78d4c453a2900e36f32" id="r_ac5d1292a1150f78d4c453a2900e36f32"><td class="memItemLeft" align="right" valign="top"><a id="ac5d1292a1150f78d4c453a2900e36f32" name="ac5d1292a1150f78d4c453a2900e36f32"></a>
-<a class="el" href="classm5_1_1unit_1_1ir_1_1_mitsubishi_codec.html">MitsubishiCodec</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>mitsubishi</b> ()</td></tr>
-<tr class="memdesc:ac5d1292a1150f78d4c453a2900e36f32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get Mitsubishi codec instance. <br /></td></tr>
+<tr class="memitem:ac5d1292a1150f78d4c453a2900e36f32" id="r_ac5d1292a1150f78d4c453a2900e36f32"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classm5_1_1unit_1_1ir_1_1_mitsubishi_codec.html">MitsubishiCodec</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac5d1292a1150f78d4c453a2900e36f32">mitsubishi</a> ()</td></tr>
+<tr class="memdesc:ac5d1292a1150f78d4c453a2900e36f32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get Mitsubishi codec instance.  <br /></td></tr>
 <tr class="separator:ac5d1292a1150f78d4c453a2900e36f32"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classm5_1_1unit_1_1ir_1_1_i_r_codec.html">m5::unit::ir::IRCodec</a></td></tr>
-<tr class="memitem:adcb7ad76398e93d4d89b5492c4b140d0 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec" id="r_adcb7ad76398e93d4d89b5492c4b140d0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classm5_1_1unit_1_1ir_1_1_i_r_codec.html#adcb7ad76398e93d4d89b5492c4b140d0">IRCodec</a> (const <a class="el" href="ir__codec_8hpp.html#abad07de0674f26a553411c1a09073655">CodecType</a> t)</td></tr>
+<tr class="memitem:adcb7ad76398e93d4d89b5492c4b140d0 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec" id="r_adcb7ad76398e93d4d89b5492c4b140d0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classm5_1_1unit_1_1ir_1_1_i_r_codec.html#adcb7ad76398e93d4d89b5492c4b140d0">IRCodec</a> (const <a class="el" href="namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655">CodecType</a> t)</td></tr>
 <tr class="memdesc:adcb7ad76398e93d4d89b5492c4b140d0 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor.  <br /></td></tr>
 <tr class="separator:adcb7ad76398e93d4d89b5492c4b140d0 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6b90dafc72e353081913585d5b10df0d inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec" id="r_a6b90dafc72e353081913585d5b10df0d"><td class="memItemLeft" align="right" valign="top">
 virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~IRCodec</b> ()=default</td></tr>
 <tr class="memdesc:a6b90dafc72e353081913585d5b10df0d inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. <br /></td></tr>
 <tr class="separator:a6b90dafc72e353081913585d5b10df0d inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad9ddb583e909a982ff56307784cda7c0 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec" id="r_ad9ddb583e909a982ff56307784cda7c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="ir__codec_8hpp.html#abad07de0674f26a553411c1a09073655">CodecType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classm5_1_1unit_1_1ir_1_1_i_r_codec.html#ad9ddb583e909a982ff56307784cda7c0">type</a> () const</td></tr>
+<tr class="memitem:ad9ddb583e909a982ff56307784cda7c0 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec" id="r_ad9ddb583e909a982ff56307784cda7c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacem5_1_1unit_1_1ir.html#abad07de0674f26a553411c1a09073655">CodecType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classm5_1_1unit_1_1ir_1_1_i_r_codec.html#ad9ddb583e909a982ff56307784cda7c0">type</a> () const</td></tr>
 <tr class="memdesc:ad9ddb583e909a982ff56307784cda7c0 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get codec type for safe downcasting.  <br /></td></tr>
 <tr class="separator:ad9ddb583e909a982ff56307784cda7c0 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4aa4febe0f8be4dd30fec415b2d88028 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec" id="r_a4aa4febe0f8be4dd30fec415b2d88028"><td class="memItemLeft" align="right" valign="top">virtual float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classm5_1_1unit_1_1ir_1_1_i_r_codec.html#a4aa4febe0f8be4dd30fec415b2d88028">carrierDuty</a> () const</td></tr>
-<tr class="memdesc:a4aa4febe0f8be4dd30fec415b2d88028 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carrier duty cycle (0.0 - 1.0)  <br /></td></tr>
-<tr class="separator:a4aa4febe0f8be4dd30fec415b2d88028 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5bd6de3759c63891e9526040a996ed53 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec" id="r_a5bd6de3759c63891e9526040a996ed53"><td class="memItemLeft" align="right" valign="top">virtual uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classm5_1_1unit_1_1ir_1_1_i_r_codec.html#a5bd6de3759c63891e9526040a996ed53">minFrames</a> () const</td></tr>
-<tr class="memdesc:a5bd6de3759c63891e9526040a996ed53 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of frames that should be transmitted per keypress for this protocol.  <br /></td></tr>
-<tr class="separator:a5bd6de3759c63891e9526040a996ed53 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab2e8670f620e27ca40376758477d5570 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec" id="r_ab2e8670f620e27ca40376758477d5570"><td class="memItemLeft" align="right" valign="top">virtual uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classm5_1_1unit_1_1ir_1_1_i_r_codec.html#ab2e8670f620e27ca40376758477d5570">frameGapUs</a> () const</td></tr>
-<tr class="memdesc:ab2e8670f620e27ca40376758477d5570 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inter-frame gap (microseconds) when transmitting multiple frames in one burst.  <br /></td></tr>
-<tr class="separator:ab2e8670f620e27ca40376758477d5570 inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8045d3a9e01c66e5c39ce170af0de52a inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec" id="r_a8045d3a9e01c66e5c39ce170af0de52a"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classm5_1_1unit_1_1ir_1_1_i_r_codec.html#a8045d3a9e01c66e5c39ce170af0de52a">decode</a> (const m5::unit::gpio::m5_rmt_item_t *items, uint32_t num, <a class="el" href="structm5_1_1unit_1_1ir_1_1_decode_result.html">DecodeResult</a> &amp;result)=0</td></tr>
 <tr class="memdesc:a8045d3a9e01c66e5c39ce170af0de52a inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Try to decode RMT items into an IR command.  <br /></td></tr>
 <tr class="separator:a8045d3a9e01c66e5c39ce170af0de52a inherit pub_methods_classm5_1_1unit_1_1ir_1_1_i_r_codec"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -194,8 +188,38 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~IRCodec</b> ()=de
 <li>Mitsubishi — no leader, short 300us bit mark</li>
 <li>RC5 — no leader, ~889us Manchester half-bit</li>
 </ol>
-<p>For <a class="el" href="#a68019e339e0535dc3556ac0bf7fc7ac3" title="Encode using the last detected protocol&#39;s codec (default: NEC)">encode()</a>, delegates to the codec matching the last successfully decoded protocol, defaulting to NEC. </p>
+<p>For <a class="el" href="#a68019e339e0535dc3556ac0bf7fc7ac3" title="Encode using the last detected protocol&#39;s codec (default: NEC)">encode()</a> and the transmit settings (carrier frequency / duty, frames per keypress, inter-frame gap), delegates to the codec matching the last successfully decoded protocol, defaulting to NEC. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="afb1e55775ece5f1b3ec3cf503bdff615" name="afb1e55775ece5f1b3ec3cf503bdff615"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb1e55775ece5f1b3ec3cf503bdff615">&#9670;&#160;</a></span>carrierDuty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float m5::unit::ir::AutoDetectCodec::carrierDuty </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Carrier duty cycle of the last detected protocol. </p>
+<dl class="section return"><dt>Returns</dt><dd>Duty cycle (0.0 - 1.0) </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classm5_1_1unit_1_1ir_1_1_i_r_codec.html#a4aa4febe0f8be4dd30fec415b2d88028">m5::unit::ir::IRCodec</a>.</p>
+
+</div>
+</div>
 <a id="af0cea4dc19e5df366c8c08c943db1b26" name="af0cea4dc19e5df366c8c08c943db1b26"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af0cea4dc19e5df366c8c08c943db1b26">&#9670;&#160;</a></span>carrierFrequencyHz()</h2>
 
@@ -281,7 +305,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~IRCodec</b> ()=de
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="ir__codec_8hpp.html#a0456720f9eacc9a4157c19da0aaa6cb1">item_container_type</a> m5::unit::ir::AutoDetectCodec::encode </td>
+          <td class="memname"><a class="el" href="namespacem5_1_1unit_1_1ir.html#a0456720f9eacc9a4157c19da0aaa6cb1">item_container_type</a> m5::unit::ir::AutoDetectCodec::encode </td>
           <td>(</td>
           <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>address</em></span>, </td>
         </tr>
@@ -318,6 +342,36 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~IRCodec</b> ()=de
 
 </div>
 </div>
+<a id="aa46281dbf374c3d1b33fda4e92ad0197" name="aa46281dbf374c3d1b33fda4e92ad0197"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa46281dbf374c3d1b33fda4e92ad0197">&#9670;&#160;</a></span>frameGapUs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t m5::unit::ir::AutoDetectCodec::frameGapUs </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inter-frame gap of the last detected protocol. </p>
+<dl class="section return"><dt>Returns</dt><dd>Gap in microseconds (0 for single-frame protocols) </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classm5_1_1unit_1_1ir_1_1_i_r_codec.html#ab2e8670f620e27ca40376758477d5570">m5::unit::ir::IRCodec</a>.</p>
+
+</div>
+</div>
 <a id="ada3eae5c80df64b9b40746d5e12fe1f4" name="ada3eae5c80df64b9b40746d5e12fe1f4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ada3eae5c80df64b9b40746d5e12fe1f4">&#9670;&#160;</a></span>lastCodec()</h2>
 
@@ -342,7 +396,205 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~IRCodec</b> ()=de
 </div><div class="memdoc">
 
 <p>Get the codec that last successfully decoded. </p>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the active codec (<a class="el" href="classm5_1_1unit_1_1ir_1_1_nec_codec.html" title="NEC / Extended NEC IR protocol encoder/decoder.">NecCodec</a> on startup) </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the active codec, never null (<a class="el" href="classm5_1_1unit_1_1ir_1_1_nec_codec.html" title="NEC / Extended NEC IR protocol encoder/decoder.">NecCodec</a> on startup) </dd></dl>
+
+</div>
+</div>
+<a id="a3f4a7378f9c2cbd9bc4c88a19987afc2" name="a3f4a7378f9c2cbd9bc4c88a19987afc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f4a7378f9c2cbd9bc4c88a19987afc2">&#9670;&#160;</a></span>minFrames()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t m5::unit::ir::AutoDetectCodec::minFrames </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of frames per keypress for the last detected protocol. </p>
+<dl class="section return"><dt>Returns</dt><dd>Frame count (e.g. Sony SIRC = 3, Mitsubishi = 2, NEC = 1) </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classm5_1_1unit_1_1ir_1_1_i_r_codec.html#a5bd6de3759c63891e9526040a996ed53">m5::unit::ir::IRCodec</a>.</p>
+
+</div>
+</div>
+<a id="ac5d1292a1150f78d4c453a2900e36f32" name="ac5d1292a1150f78d4c453a2900e36f32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5d1292a1150f78d4c453a2900e36f32">&#9670;&#160;</a></span>mitsubishi()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classm5_1_1unit_1_1ir_1_1_mitsubishi_codec.html">MitsubishiCodec</a> &amp; m5::unit::ir::AutoDetectCodec::mitsubishi </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get Mitsubishi codec instance. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the built-in Mitsubishi codec </dd></dl>
+
+</div>
+</div>
+<a id="a368714756966fb597fc50cd14e505fc0" name="a368714756966fb597fc50cd14e505fc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a368714756966fb597fc50cd14e505fc0">&#9670;&#160;</a></span>nec()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classm5_1_1unit_1_1ir_1_1_nec_codec.html">NecCodec</a> &amp; m5::unit::ir::AutoDetectCodec::nec </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get NEC codec instance. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the built-in NEC codec </dd></dl>
+
+</div>
+</div>
+<a id="a780ab4a2a7bcc019a13506a598bec6fb" name="a780ab4a2a7bcc019a13506a598bec6fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a780ab4a2a7bcc019a13506a598bec6fb">&#9670;&#160;</a></span>panasonic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classm5_1_1unit_1_1ir_1_1_panasonic_codec.html">PanasonicCodec</a> &amp; m5::unit::ir::AutoDetectCodec::panasonic </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get Panasonic / Kaseikyo codec instance. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the built-in Panasonic / Kaseikyo codec </dd></dl>
+
+</div>
+</div>
+<a id="a1174ed7c0d0740d892ffb672dbc86d85" name="a1174ed7c0d0740d892ffb672dbc86d85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1174ed7c0d0740d892ffb672dbc86d85">&#9670;&#160;</a></span>rc5()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classm5_1_1unit_1_1ir_1_1_rc5_codec.html">Rc5Codec</a> &amp; m5::unit::ir::AutoDetectCodec::rc5 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get Philips RC5 codec instance. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the built-in Philips RC5 codec </dd></dl>
+
+</div>
+</div>
+<a id="ac8eed8e5ef8cc6009dd593b198954c87" name="ac8eed8e5ef8cc6009dd593b198954c87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8eed8e5ef8cc6009dd593b198954c87">&#9670;&#160;</a></span>rc6()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classm5_1_1unit_1_1ir_1_1_rc6_codec.html">Rc6Codec</a> &amp; m5::unit::ir::AutoDetectCodec::rc6 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get Philips RC6 codec instance. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the built-in Philips RC6 codec </dd></dl>
+
+</div>
+</div>
+<a id="aff4f1cbc591773e195f2502f245a4898" name="aff4f1cbc591773e195f2502f245a4898"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff4f1cbc591773e195f2502f245a4898">&#9670;&#160;</a></span>sirc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classm5_1_1unit_1_1ir_1_1_sirc_codec.html">SircCodec</a> &amp; m5::unit::ir::AutoDetectCodec::sirc </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get Sony SIRC codec instance. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the built-in Sony SIRC codec </dd></dl>
 
 </div>
 </div>
@@ -351,7 +603,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~IRCodec</b> ()=de
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a class="el" href="namespacem5.html">m5</a></li><li class="navelem"><b>unit</b></li><li class="navelem"><b>ir</b></li><li class="navelem"><a class="el" href="classm5_1_1unit_1_1ir_1_1_auto_detect_codec.html">AutoDetectCodec</a></li>
+    <li class="navelem"><a class="el" href="namespacem5.html">m5</a></li><li class="navelem"><b>unit</b></li><li class="navelem"><a class="el" href="namespacem5_1_1unit_1_1ir.html">ir</a></li><li class="navelem"><a class="el" href="classm5_1_1unit_1_1ir_1_1_auto_detect_codec.html">AutoDetectCodec</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.11.0 </li>
   </ul>
 </div>

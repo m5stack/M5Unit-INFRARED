@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">M5Unit-INFRARED<span id="projectnumber">&#160;0.3.1 git rev:7fce349</span>
+   <div id="projectname">M5Unit-INFRARED<span id="projectnumber">&#160;0.4.0 git rev:2be8177</span>
    </div>
   </td>
  </tr>
@@ -207,8 +207,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>flush</b> ()</td></tr
 <div class="line">Units.<a class="code hl_function" href="#a67c5b81cbeda850601222f55a23f69ce">begin</a>();</div>
 <div class="line">ir.<a class="code hl_function" href="#ac8ad1d9008435ade03485a2e703ea423">send</a>(0x00, 0x1F);  <span class="comment">// NEC send</span></div>
 <div class="ttc" id="aclassm5_1_1unit_1_1_unit_i_r_html"><div class="ttname"><a href="classm5_1_1unit_1_1_unit_i_r.html">m5::unit::UnitIR</a></div><div class="ttdoc">IR remote control transceiver unit.</div></div>
-<div class="ttc" id="aclassm5_1_1unit_1_1_unit_i_r_html_a67c5b81cbeda850601222f55a23f69ce"><div class="ttname"><a href="#a67c5b81cbeda850601222f55a23f69ce">m5::unit::UnitIR::begin</a></div><div class="ttdeci">bool begin() override</div><div class="ttdoc">Initialize the RMT channels (TX and/or RX) based on the adapter pins.</div><div class="ttdef"><b>Definition</b> unit_IR.cpp:41</div></div>
-<div class="ttc" id="aclassm5_1_1unit_1_1_unit_i_r_html_ac8ad1d9008435ade03485a2e703ea423"><div class="ttname"><a href="#ac8ad1d9008435ade03485a2e703ea423">m5::unit::UnitIR::send</a></div><div class="ttdeci">bool send(uint16_t address, uint16_t command, uint8_t frames=0)</div><div class="ttdoc">Send IR command using current codec.</div><div class="ttdef"><b>Definition</b> unit_IR.cpp:166</div></div>
+<div class="ttc" id="aclassm5_1_1unit_1_1_unit_i_r_html_a67c5b81cbeda850601222f55a23f69ce"><div class="ttname"><a href="#a67c5b81cbeda850601222f55a23f69ce">m5::unit::UnitIR::begin</a></div><div class="ttdeci">bool begin() override</div><div class="ttdoc">Initialize the RMT channels (TX and/or RX) based on the adapter pins.</div><div class="ttdef"><b>Definition</b> unit_IR.cpp:42</div></div>
+<div class="ttc" id="aclassm5_1_1unit_1_1_unit_i_r_html_ac8ad1d9008435ade03485a2e703ea423"><div class="ttname"><a href="#ac8ad1d9008435ade03485a2e703ea423">m5::unit::UnitIR::send</a></div><div class="ttdeci">bool send(uint16_t address, uint16_t command, uint8_t frames=0)</div><div class="ttdoc">Send IR command using current codec.</div><div class="ttdef"><b>Definition</b> unit_IR.cpp:172</div></div>
 </div><!-- fragment --></dd></dl>
 <dl class="section user"><dt>Usage (Built-in IR, TX only, e.g. M5StickC Plus2)</dt><dd><div class="fragment"><div class="line">m5::unit::UnitUnified Units;</div>
 <div class="line"><a class="code hl_class" href="classm5_1_1unit_1_1_unit_i_r.html">m5::unit::UnitIR</a> ir;</div>
@@ -255,10 +255,12 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>flush</b> ()</td></tr
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">NanoC6   </td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">-    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">NessoN1   </td><td class="markdownTableBodyNone">9   </td><td class="markdownTableBodyNone">-    </td></tr>
+<td class="markdownTableBodyNone">NanoH2   </td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">-    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Cardputer   </td><td class="markdownTableBodyNone">44   </td><td class="markdownTableBodyNone">-    </td></tr>
+<td class="markdownTableBodyNone">NessoN1   </td><td class="markdownTableBodyNone">9   </td><td class="markdownTableBodyNone">-    </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Cardputer   </td><td class="markdownTableBodyNone">44   </td><td class="markdownTableBodyNone">-    </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Cardputer ADV   </td><td class="markdownTableBodyNone">44   </td><td class="markdownTableBodyNone">-   </td></tr>
 </table>
 </dd></dl>
@@ -574,7 +576,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>flush</b> ()</td></tr
 </div><div class="memdoc">
 
 <p>Get latest received result. </p>
-<dl class="section return"><dt>Returns</dt><dd>Reference to the most recent DecodeResult (valid until next update). protocol is CodecType::Unknown if the frame could not be decoded </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the most recent DecodeResult (kept until the next received frame or <a class="el" href="#a7ec9c1d1a53c14a170f53da7a682fedc" title="Clear received data (both DecodeResult and raw items)">flush()</a>). protocol is CodecType::Unknown if the frame could not be decoded </dd></dl>
 
 </div>
 </div>

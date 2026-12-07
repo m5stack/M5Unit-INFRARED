@@ -26,14 +26,20 @@ var NAVTREE =
 [
   [ "M5Unit-INFRARED", "index.html", [
     [ "Namespaces", "namespaces.html", [
-      [ "Namespace List", "namespaces.html", "namespaces_dup" ]
+      [ "Namespace List", "namespaces.html", "namespaces_dup" ],
+      [ "Namespace Members", "namespacemembers.html", [
+        [ "All", "namespacemembers.html", null ],
+        [ "Functions", "namespacemembers_func.html", null ],
+        [ "Typedefs", "namespacemembers_type.html", null ],
+        [ "Enumerations", "namespacemembers_enum.html", null ]
+      ] ]
     ] ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],
       [ "Class Hierarchy", "hierarchy.html", "hierarchy" ],
       [ "Class Members", "functions.html", [
-        [ "All", "functions.html", null ],
+        [ "All", "functions.html", "functions_dup" ],
         [ "Functions", "functions_func.html", null ],
         [ "Variables", "functions_vars.html", null ],
         [ "Enumerations", "functions_enum.html", null ]
@@ -48,7 +54,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_m5_unit_unified_i_n_f_r_a_r_e_d_8hpp.html",
-"structm5_1_1unit_1_1_unit_i_r_1_1config__t.html#a00a2e7036abc89b79e34be36ea816418"
+"ir__rmt__items_8hpp.html#aa3ca58727bb56a51aded6ac13d0b2e56"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

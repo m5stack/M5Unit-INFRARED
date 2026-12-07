@@ -1083,40 +1083,4 @@ TEST_F(TestUnitIR, Update)
     // No signal expected, should remain empty
     EXPECT_TRUE(unit->empty());
 }
-
-// Optional self-loopback test (disabled by default).
-// To enable, rename to `SelfLoopback` and ensure the IR LED is aimed at the
-// VS1838B (e.g. Unit IR module powered on both TX and RX pins, or an external
-// loopback mirror). GoogleTest recognizes the `DISABLED_` prefix and skips it
-// during normal runs; execute with `--gtest_also_run_disabled_tests` when
-// hardware is configured.
-TEST_F(TestUnitIR, DISABLED_SelfLoopback)
-{
-    if (!unit->hasTX() || !unit->hasRX()) {
-        GTEST_SKIP() << "Loopback requires both TX and RX configured";
-    }
-    NecCodec nec;
-    unit->setCodec(nec);
-    unit->flush();
-
-    const uint16_t address = 0x04;
-    const uint16_t command = 0x42;
-    EXPECT_TRUE(unit->send(address, command, 1));
-
-    // Poll for up to ~300 ms for the receiver to capture the frame
-    bool received = false;
-    for (int i = 0; i < 60 && !received; ++i) {
-        m5::utility::delay(5);
-        unit->update();
-        received = !unit->empty();
-    }
-
-    EXPECT_TRUE(received);
-    if (received) {
-        const auto& r = unit->latest();
-        EXPECT_EQ(r.protocol, CodecType::NEC);
-        EXPECT_EQ(r.address, address);
-        EXPECT_EQ(r.command, command);
-    }
-}
 #endif

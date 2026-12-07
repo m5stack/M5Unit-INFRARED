@@ -181,7 +181,7 @@ TEST_F(TestReflectiveIR, EdgeFlagsSurviveDiscardWithTarget)
     constexpr uint32_t TARGET_WAIT_MS{10000};
     const auto start_at = m5::utility::millis();
     M5_LOGI("Hold an object 1-3 cm in front of the sensor");
-    while (!unit->isDetected() && m5::utility::millis() - start_at < TARGET_WAIT_MS) {
+    while (!unit->isDetected() && !m5::utility::hasElapsed(start_at, TARGET_WAIT_MS)) {
         unit->update(true);
         m5::utility::delay(50);
     }

@@ -36,8 +36,8 @@ constexpr uint8_t PAL_WHITE{2};
 
 void update_display(const bool detected, const uint16_t analog)
 {
-    auto w = sprite.width();
-    auto h = sprite.height();
+    const auto w = sprite.width();
+    const auto h = sprite.height();
 
     // Background color
     sprite.fillSprite(detected ? PAL_BLUE : PAL_GREEN);
@@ -45,15 +45,15 @@ void update_display(const bool detected, const uint16_t analog)
     sprite.setTextDatum(middle_center);
 
     // Adaptive text size based on screen width
-    float text_scale_large = (w >= 480) ? 4.0f : (w >= 200) ? 3.0f : 1.5f;
-    float text_scale_small = (w >= 480) ? 3.0f : (w >= 200) ? 2.0f : 1.0f;
+    const float text_scale_large = (w >= 480) ? 4.0f : (w >= 200) ? 3.0f : 1.5f;
+    const float text_scale_small = (w >= 480) ? 3.0f : (w >= 200) ? 2.0f : 1.0f;
 
-    auto cx = w / 2;
-    auto cy = h / 2;
+    const auto cx = w / 2;
+    const auto cy = h / 2;
 
     // Line 0: Unit label
     sprite.setTextSize(text_scale_small);
-    auto line_h = sprite.fontHeight() + 4;
+    const auto line_h = sprite.fontHeight() + 4;
     sprite.drawString("UnitReflectiveIR", cx, cy - line_h * 2);
 
     // Line 1: Detection status
@@ -101,9 +101,9 @@ void setup()
         sprite.createSprite(lcd.width(), lcd.height());
     }
     sprite.createPalette();
-    sprite.setPaletteColor(0, TFT_DARKGREEN);
-    sprite.setPaletteColor(1, TFT_BLUE);
-    sprite.setPaletteColor(2, TFT_WHITE);
+    sprite.setPaletteColor(PAL_GREEN, TFT_DARKGREEN);
+    sprite.setPaletteColor(PAL_BLUE, TFT_BLUE);
+    sprite.setPaletteColor(PAL_WHITE, TFT_WHITE);
 
     // UnitReflectiveIR uses both signal pins as inputs: analog output on RX, digital output on TX (PortB preferred)
     if (!m5::unit::wiring::addGPIO(Units, unit) || !Units.begin()) {
